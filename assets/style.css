@@ -213,8 +213,10 @@ details p{color:var(--soft)}
 /* ---------- Phone bottom bar ---------- */
 .mbar{display:none}
 @media (max-width:700px){
-  html{scroll-padding-top:130px}
+  html{scroll-padding-top:150px}
   .mbar{display:flex;gap:10px;position:sticky;bottom:0;z-index:20;padding:12px 16px;background:var(--card);border-top:1px solid var(--line);transition:transform .25s ease,opacity .25s ease}
+  .site-header{transition:transform .25s ease,border-color .3s}
+  .site-header.away{transform:translateY(-100%)}
   .mbar.hide{transform:translateY(110%);opacity:0;pointer-events:none}
   .mbar .btn{flex:1}
   .mbar .msg{flex:none;width:48px;padding:0}
@@ -222,10 +224,8 @@ details p{color:var(--soft)}
   .site-header .wrap{padding-top:12px;padding-bottom:0;row-gap:4px}
   .nav{display:contents}
   .lang{order:2}
-  .nav-links{order:3;width:calc(100% + 48px);margin:0 -24px;padding:0 24px;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .nav-links::-webkit-scrollbar{display:none}
-  .nav-links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;white-space:nowrap}
-  .nav-links a:first-child{margin-left:-12px}
+  .nav-links{order:3;width:100%;display:flex;flex-wrap:wrap;gap:0 2px;margin:0 -9px;padding-bottom:6px}
+  .nav-links a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 9px;font-size:14px;white-space:nowrap}
   /* shorter photo */
   .hero .wrap{gap:36px}
   .portrait{max-width:340px;width:100%;justify-self:center}

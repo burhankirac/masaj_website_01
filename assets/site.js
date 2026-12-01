@@ -45,7 +45,12 @@
   /* ---- Sticky header ---- */
   var header = $(".site-header");
   if (header) {
-    var onScroll = function () { var y = window.scrollY; if (y > 40) header.classList.add("scrolled"); else if (y < 5) header.classList.remove("scrolled"); };
+    var lastY = window.scrollY, phone = window.matchMedia("(max-width: 700px)");
+    var onScroll = function () {
+      var y = window.scrollY;
+      if (y > 40) header.classList.add("scrolled"); else if (y < 5) header.classList.remove("scrolled");
+      if (phone.matches && Math.abs(y - lastY) > 6) { header.classList.toggle("away", y > lastY && y > 200); lastY = y; }
+    };
     var logo = $('.logo[href="#"]', header);
     if (logo) logo.addEventListener("click", function (e) {
       e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" });
@@ -55,6 +60,7 @@
   }
 
   /* ---- Language switch: stay in the same section ---- */
+  $$(".nav-links a").forEach(function (a) { a.addEventListener("click", function () { setTimeout(function () { if (header) header.classList.remove("away"); }, 700); }); });
   $$(".lang a").forEach(function (a) {
     if (a.getAttribute("aria-current") === "true") return;
     a.addEventListener("click", function (e) {
