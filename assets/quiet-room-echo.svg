@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <title>Slow Space Quiet Room: a dancer, echoed three times</title>
+  <defs>
+    <g id="d" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="-6" cy="-122" r="16"/>
+      <path d="M-4 -104C0 -72 4 -40 0 0"/>
+      <path d="M-2 -90C-30 -110 -50 -140 -46 -172"/>
+      <path d="M-2 -90C26 -98 52 -112 72 -102"/>
+      <path d="M0 0C-6 40 -10 80 -14 122"/>
+      <path d="M0 0C30 20 60 30 94 18"/>
+    </g>
+  </defs>
+  <rect width="400" height="500" fill="#1F2238"/>
+  <path d="M0 462H400" stroke="#C4B3DE" stroke-width="2" opacity=".25"/>
+  <g transform="translate(24 40) scale(0.86)">
+  <use href="#d" transform="translate(300 232)" stroke="#9CC7E4" opacity=".35"/>
+  <use href="#d" transform="translate(212 284)" stroke="#C4B3DE" opacity=".65"/>
+  <use href="#d" transform="translate(122 336)" stroke="#EBA5BD"/>
+  </g>
+</svg>

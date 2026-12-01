@@ -76,6 +76,8 @@ a.mode strong{text-decoration:underline;text-decoration-color:var(--accent);text
 .on-request{font-family:var(--head);font-size:40px;line-height:1;margin:18px 0 8px;color:var(--accent)}
 .portrait{position:relative}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:240px 240px 20px 20px;filter:grayscale(1) contrast(1.05)}
+.portrait img.drawing{filter:none;object-fit:cover;background:#1F2238}
+.portrait-card.below{position:static;margin-top:16px;max-width:none}
 .portrait-card{position:absolute;left:-16px;bottom:32px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:260px}
 .portrait-card strong{display:block;font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1}
 .portrait-card span{font-size:13px;color:var(--soft)}
