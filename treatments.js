@@ -28,14 +28,12 @@ window.SITE = {
   techniques: [
     { en: "Classic massage", de: "Klassische Massage" },
     { en: "Back, neck & shoulders", de: "Rücken-Nacken-Schulter" },
+    { en: "Legs & feet", de: "Bein- und Fußmassage" },
+    { en: "Foot massage", de: "Fußmassage" },
     { en: "Face massage", de: "Gesichtsmassage" },
     { en: "Deep tissue", de: "Tiefenmassage" },
-    { en: "Fascia massage", de: "Faszienmassage" },
-    { en: "Sport massage", de: "Sportmassage" },
     { en: "Thai massage", de: "Thaimassage" },
-    { en: "Hawaiian Lomi Lomi", de: "Hawaiianische Lomi-Lomi-Massage" },
-    { en: "Foot reflexology", de: "Fußreflexzonenmassage" },
-    { en: "Legs & feet", de: "Bein- und Fußmassage" }
+    { en: "Hawaiian Lomi Lomi", de: "Hawaiianische Lomi-Lomi-Massage" }
   ],
 
   /* FREE TIMES on the departure board. One line per time, either a part of the day:
