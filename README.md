@@ -50,3 +50,7 @@ Repository → **Settings → Pages** → *Build and deployment*: **Deploy from 
 ## Legal
 
 `impressum.html` and `datenschutz.html` are **templates**. Fill in every `[...]` placeholder and have them checked, for example with a generator such as e-recht24.de or by a lawyer, before the site goes public.
+
+## After changing CSS or JS
+
+The pages load `assets/style.css`, `assets/site.js` and `treatments.js` with `?v=…` at the end. When you change one of these files, change that number in all HTML pages (any new number works, e.g. today's date and time). Visitors' browsers then load the new version straight away instead of an old saved copy.
