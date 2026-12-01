@@ -66,6 +66,14 @@ p{margin:0}
 .mode svg{flex:none;margin-top:2px}
 .mode strong{display:block;font-weight:500}
 .mode span{font-size:14px;color:var(--soft)}
+a.mode{color:var(--text);text-decoration:none}
+a.mode strong{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.card.card-link{display:block;color:var(--text);text-decoration:none;border-color:var(--accent)}
+.card-link .more{display:inline-block;margin-top:14px;color:var(--accent);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{padding:8px 18px;border-radius:999px;font-size:15px;font-weight:500}
+.line .time{display:block;font-family:var(--mono);font-size:14px;color:var(--board-text);margin-bottom:4px}
+.on-request{font-family:var(--head);font-size:40px;line-height:1;margin:18px 0 8px;color:var(--accent)}
 .portrait{position:relative}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:240px 240px 20px 20px;filter:grayscale(1) contrast(1.05)}
 .portrait-card{position:absolute;left:-16px;bottom:32px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:260px}
@@ -112,7 +120,7 @@ p{margin:0}
 .session .small{margin-top:4px}
 
 /* ---------- Kiez picker ---------- */
-.where-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:36px}
+.where-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:36px}
 .kieze{display:flex;flex-wrap:wrap;gap:10px}
 .kiez{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid transparent;font:500 15px var(--body);cursor:pointer}
 .kiez[aria-pressed="true"]{border-color:var(--text)}

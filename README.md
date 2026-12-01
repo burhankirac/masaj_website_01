@@ -6,6 +6,7 @@ A static website (plain HTML, CSS and a little JavaScript) for a massage practic
 |---|---|
 | English home page | `index.html` |
 | German home page | `de/index.html` |
+| Quiet Room events page (EN / DE) | `events.html` / `de/events.html` (event request form, prices on request) |
 | Request form (EN / DE) | on the home pages (`#request`); `book.html` / `de/book.html` only forward there |
 | Impressum | `impressum.html` |
 | Datenschutz | `datenschutz.html` |

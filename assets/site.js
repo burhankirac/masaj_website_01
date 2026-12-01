@@ -211,5 +211,40 @@
     });
   }
 
+  /* ---- Event request form (Quiet Room page) ---- */
+  var ev = $("#event-form");
+  if (ev) {
+    var evStatus = $("#event-status"), evBtn = $("button[type=submit]", ev);
+    ev.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!ev.reportValidity()) return;
+      if (!SITE.formAccessKey || SITE.formAccessKey.indexOf("YOUR-") === 0) { evStatus.textContent = T.notReady; evStatus.className = "form-status error"; return; }
+      var fd = new FormData(ev);
+      if (fd.get("botcheck")) return;
+      var payload = {
+        access_key: SITE.formAccessKey,
+        subject: "Quiet Room · " + (lang === "de" ? "Event-Anfrage" : "Event request") + " · " + fd.get("event"),
+        from_name: "Slow Space website",
+        replyto: fd.get("email"),
+        "Name": fd.get("name"), "Email": fd.get("email"), "Phone": fd.get("phone") || "–",
+        "Event / organisation": fd.get("event"), "Type": fd.get("type"), "Place": fd.get("place"),
+        "Dates": fd.get("dates"), "Guests": fd.get("guests") || "–",
+        "Message": fd.get("message") || "–", "Language": lang.toUpperCase()
+      };
+      evBtn.disabled = true; var label = evBtn.textContent; evBtn.textContent = T.sending;
+      evStatus.textContent = ""; evStatus.className = "form-status";
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (!res.success) throw new Error(res.message || "error");
+        ev.hidden = true;
+        var ok = $("#event-success"); ok.hidden = false; ok.focus();
+      }).catch(function () {
+        evStatus.textContent = T.failed; evStatus.className = "form-status error";
+        evBtn.disabled = false; evBtn.textContent = label;
+      });
+    });
+  }
+
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
 })();
