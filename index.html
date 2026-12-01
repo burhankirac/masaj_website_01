@@ -111,10 +111,6 @@
       <div class="wrap">
         <span class="eyebrow">Where I come</span>
         <div class="section-head"><h2>Is your Kiez on my map?</h2><p>Pick a district, then tap your Kiez. A green dot <span class="dot" aria-hidden="true"></span> means I come there: Neukölln and up to about 30 minutes around it: Kreuzberg, Treptow, Friedrichshain and parts of Schöneberg, Mitte and Prenzlauer Berg. Elsewhere, just ask.</p></div>
-        <form class="plz" data-plz novalidate>
-          <label for="plz-in">Don't know your Kiez? Enter your postcode</label>
-          <div class="plz-row"><input id="plz-in" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="12059"><button class="btn btn-ghost" type="submit">Check</button></div>
-        </form>
         <div class="districts" role="tablist" aria-label="Districts" data-districts></div>
         <div class="kieze" data-kieze></div>
         <div class="kiez-msg" data-kiez-msg hidden><div><strong></strong><span></span></div><a class="btn" href="#request">Continue to request</a></div>
@@ -239,7 +235,6 @@
 
             <div class="field"><label for="f-message">Anything I should know? <span class="opt">(optional)</span></label><textarea id="f-message" name="message" rows="4" placeholder="E.g. other days that would also work, floor and doorbell name, parking tips." data-ph-home="E.g. other days that would also work, floor and doorbell name, parking tips." data-ph-studio="E.g. other days or times that work for you."></textarea></div>
 
-            <input type="hidden" name="postcode" id="f-postcode">
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="consent"><input type="checkbox" name="consent" required><span>I agree that my details are used to answer my request. See the <a href="datenschutz.html">privacy policy</a>. <span class="req" aria-hidden="true">*</span></span></label>
 

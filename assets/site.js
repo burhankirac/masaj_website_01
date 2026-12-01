@@ -11,9 +11,8 @@
       nextFree: "Next free: ", noTimes: "Message me for a time",
       kiezYes: " — yes, I come here.", kiezYesNote: "Same price, no travel fee. For now I need a massage table at your place.",
       kiezAsk: " — not my usual area, but just ask.", kiezAskNote: "Send me a request and I'll let you know if I can come.",
-      kiezOther: "Not sure where you are?", kiezOtherNote: "Enter your postcode above, or just send your request with your address and I'll let you know.",
-      plzYes: " — yes, I come to you.", plzMaybe: " — probably yes.", plzMaybeNote: "Part of this postcode is a bit further away. Send your request and I'll confirm.",
-      plzBad: "Please check the postcode.", plzBadNote: "Enter a 5-digit Berlin postcode, for example 12059.", dontKnow: "I don't know my Kiez",
+      kiezOther: "Not sure where you are?", kiezOtherNote: "No problem: just send your request with your address and I'll let you know.",
+      dontKnow: "I don't know my Kiez",
       chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez / not sure", exactTime: "Exactly ", more: "Show {n} more times", fewer: "Show fewer"
     },
     de: {
@@ -24,9 +23,8 @@
       nextFree: "Nächster freier Termin: ", noTimes: "Schreiben Sie mir für einen Termin",
       kiezYes: " – ja, hier komme ich hin.", kiezYesNote: "Gleicher Preis, keine Anfahrtskosten. Derzeit brauche ich eine Massageliege bei Ihnen.",
       kiezAsk: " – nicht mein übliches Gebiet, aber fragen Sie gern.", kiezAskNote: "Schicken Sie mir eine Anfrage, dann sage ich Ihnen, ob ich kommen kann.",
-      kiezOther: "Nicht sicher, wo Sie sind?", kiezOtherNote: "Geben Sie oben Ihre Postleitzahl ein, oder schicken Sie einfach Ihre Anfrage mit Adresse, dann sage ich Ihnen Bescheid.",
-      plzYes: " – ja, ich komme zu Ihnen.", plzMaybe: " – wahrscheinlich ja.", plzMaybeNote: "Ein Teil dieser Postleitzahl liegt etwas weiter weg. Schicken Sie Ihre Anfrage, dann bestätige ich es.",
-      plzBad: "Bitte prüfen Sie die Postleitzahl.", plzBadNote: "Geben Sie eine 5-stellige Berliner Postleitzahl ein, zum Beispiel 12059.", dontKnow: "Ich kenne meinen Kiez nicht",
+      kiezOther: "Nicht sicher, wo Sie sind?", kiezOtherNote: "Kein Problem: Schicken Sie einfach Ihre Anfrage mit Adresse, dann sage ich Ihnen Bescheid.",
+      dontKnow: "Ich kenne meinen Kiez nicht",
       chooseKiez: "Ihr Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", more: "{n} weitere Zeiten zeigen", fewer: "Weniger zeigen"
     }
   }[lang];
@@ -176,7 +174,7 @@
         b.setAttribute("aria-pressed", "true");
         var other = b.getAttribute("data-k") === "other";
         var name = other ? "" : d.kieze[+b.getAttribute("data-k")].name;
-        if (other) { var pin = $("#plz-in"); if (pin) pin.focus(); showMsg(T.kiezOther, T.kiezOtherNote); }
+        if (other) showMsg(T.kiezOther, T.kiezOtherNote);
         else if (isCovered(d, d.kieze[+b.getAttribute("data-k")])) showMsg(name + T.kiezYes, T.kiezYesNote);
         else showMsg(name + T.kiezAsk, T.kiezAskNote);
         setWhere("home");
@@ -197,29 +195,6 @@
       });
     });
     renderKieze(0);
-  }
-
-  /* ---- Postcode check ---- */
-  var plzForm = $("[data-plz]"), PC = SITE.postcodes || { yes: {}, maybe: [] };
-  function openDistrict(name) {
-    var i = -1;
-    districts.forEach(function (d, j) { if (d.name.en === name || d.name.de === name) i = j; });
-    if (i < 0 || !dWrap) return;
-    $$(".district", dWrap).forEach(function (x) { x.setAttribute("aria-selected", x.getAttribute("data-d") === String(i) ? "true" : "false"); });
-    renderKieze(i);
-  }
-  if (plzForm) {
-    plzForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var v = $("input", plzForm).value.replace(/\D/g, "");
-      if (!/^1[0-4]\d{3}$/.test(v)) { var pb = $("#f-postcode"); if (pb) pb.value = ""; showMsg(T.plzBad, T.plzBadNote); return; }
-      var pf = $("#f-postcode"); if (pf) pf.value = v;
-      setWhere("home");
-      if (kiezSel) kiezSel.value = "other";
-      if (PC.yes[v]) { openDistrict(PC.yes[v]); showMsg(v + T.plzYes, T.kiezYesNote); }
-      else if (PC.maybe.indexOf(v) > -1) showMsg(v + T.plzMaybe, T.plzMaybeNote);
-      else showMsg(v + T.kiezAsk, T.kiezAskNote);
-    });
   }
 
   /* ---- Request form ---- */
@@ -257,7 +232,6 @@
         "Session": sessSel ? sessSel.options[sessSel.selectedIndex].text : "–",
         "Where": home ? T.home : T.studio,
         "Kiez": home ? kz : "–",
-        "Postcode (check)": fd.get("postcode") || "–",
         "Address": home ? fd.get("address") : "–",
         "Massage table": home ? (fd.get("has_table") ? "yes" : "no") : "–",
         "Preferred date": fd.get("date"), "Preferred time": fd.get("time"),
