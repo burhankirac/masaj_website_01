@@ -287,5 +287,16 @@
     });
   }
 
+  /* ---- Phone bottom bar: hide while the same button is on screen or you are in the form ---- */
+  var mbar = $(".mbar");
+  if (mbar && "IntersectionObserver" in window) {
+    var watch = $$(".hero-ctas, #request, #event-request"), seen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+      mbar.classList.toggle("hide", seen.size > 0);
+    }, { threshold: 0 });
+    watch.forEach(function (el) { io.observe(el); });
+  }
+
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
 })();
