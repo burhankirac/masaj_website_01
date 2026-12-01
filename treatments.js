@@ -65,23 +65,135 @@ window.SITE = {
     { date: "2026-12-25", slot: "afternoon" }
   ],
 
-  /* KIEZE in "Is your Kiez on my map?" and in the request form.
-     colour: pink, blue, lavender, peach, sage, olive or teal */
-  kieze: [
-    { name: "Reuterkiez", colour: "lavender" },
-    { name: "Donaukiez", colour: "teal" },
-    { name: "Wildenbruchkiez", colour: "olive" },
-    { name: "Harzer Kiez", colour: "blue" },
-    { name: "Schillerkiez", colour: "pink" },
-    { name: "Rollbergkiez", colour: "olive" },
-    { name: "Rixdorf", colour: "pink" },
-    { name: "Körnerkiez", colour: "blue" },
-    { name: "Warthekiez", colour: "sage" },
-    { name: "Kranoldkiez", colour: "olive" },
-    { name: "Flughafenkiez", colour: "blue" },
-    { name: "Germaniagarten", colour: "peach" },
-    { name: "Köllnische Heide", colour: "teal" },
-    { name: "Britz", colour: "sage" }
+  /* DISTRICTS and KIEZE in "Is your Kiez on my map?" and in the request form.
+     covered: true  -> "yes, I come here"; false -> "not my usual area, just ask".
+     colour: pink, blue, lavender, peach, sage, olive, teal or coral */
+  districts: [
+    { name: { en: "Neukölln", de: "Neukölln" }, covered: true,
+      kieze: [
+        { name: "Reuterkiez", colour: "lavender" },
+        { name: "Donaukiez", colour: "teal" },
+        { name: "Wildenbruchkiez", colour: "olive" },
+        { name: "Harzer Kiez", colour: "blue" },
+        { name: "Schillerkiez", colour: "pink" },
+        { name: "Rollbergkiez", colour: "olive" },
+        { name: "Rixdorf", colour: "pink" },
+        { name: "Körnerkiez", colour: "blue" },
+        { name: "Warthekiez", colour: "sage" },
+        { name: "Kranoldkiez", colour: "olive" },
+        { name: "Flughafenkiez", colour: "blue" },
+        { name: "Germaniagarten", colour: "peach" },
+        { name: "Köllnische Heide", colour: "teal" },
+        { name: "Britz", colour: "sage" }
+      ] },
+    { name: { en: "Kreuzberg", de: "Kreuzberg" }, covered: false,
+      kieze: [
+        { name: "SO36", colour: "pink" },
+        { name: "Kotti", colour: "peach" },
+        { name: "Wrangelkiez", colour: "coral" },
+        { name: "Graefekiez", colour: "blue" },
+        { name: "Bergmannkiez", colour: "coral" },
+        { name: "Südstern", colour: "peach" },
+        { name: "Mittenwalder Kiez", colour: "teal" },
+        { name: "Am Urban", colour: "lavender" },
+        { name: "Wassertorkiez", colour: "sage" },
+        { name: "Alte Jakobstraße", colour: "olive" },
+        { name: "Luisenstadt", colour: "peach" },
+        { name: "Großbeerenkiez", colour: "blue" },
+        { name: "Mehringplatz", colour: "coral" },
+        { name: "Südliche Friedrichstadt", colour: "blue" }
+      ] },
+    { name: { en: "Treptow", de: "Treptow" }, covered: false,
+      kieze: [
+        { name: "Alt-Treptow", colour: "olive" },
+        { name: "Kungerkiez", colour: "lavender" },
+        { name: "Malerviertel", colour: "coral" },
+        { name: "Plänterwald", colour: "peach" }
+      ] },
+    { name: { en: "Friedrichshain", de: "Friedrichshain" }, covered: false,
+      kieze: [
+        { name: "Boxhagener Platz", colour: "peach" },
+        { name: "Samariterkiez", colour: "blue" },
+        { name: "Travekiez", colour: "lavender" },
+        { name: "Weberwiese", colour: "olive" },
+        { name: "Andreaskiez", colour: "sage" },
+        { name: "Karl-Marx-Allee", colour: "coral" },
+        { name: "Petersburger Platz", colour: "lavender" },
+        { name: "Mediaspree", colour: "blue" },
+        { name: "Ostkreuz", colour: "blue" },
+        { name: "Rudolfkiez", colour: "lavender" },
+        { name: "Stralau", colour: "blue" },
+        { name: "Palisadenstraße", colour: "olive" },
+        { name: "Berolinakiez", colour: "lavender" },
+        { name: "Alter Schlachthof", colour: "coral" }
+      ] },
+    { name: { en: "Schöneberg & Friedenau", de: "Schöneberg & Friedenau" }, covered: false,
+      kieze: [
+        { name: "Nollendorfkiez", colour: "pink" },
+        { name: "Winterfeldtkiez", colour: "blue" },
+        { name: "Goltzstraßenkiez", colour: "pink" },
+        { name: "Bayerisches Viertel", colour: "blue" },
+        { name: "Akazienkiez", colour: "peach" },
+        { name: "Rote Insel", colour: "coral" },
+        { name: "Crellekiez", colour: "blue" },
+        { name: "Bülowbogen", colour: "olive" },
+        { name: "Kulmer Kiez", colour: "lavender" },
+        { name: "Friedenau", colour: "peach" },
+        { name: "Rheingauviertel", colour: "pink" }
+      ] },
+    { name: { en: "Mitte, Wedding & Moabit", de: "Mitte, Wedding & Moabit" }, covered: false,
+      kieze: [
+        { name: "Spandauer Vorstadt", colour: "blue" },
+        { name: "Rosenthaler Vorstadt", colour: "coral" },
+        { name: "Brunnenviertel", colour: "blue" },
+        { name: "Sprengelkiez", colour: "peach" },
+        { name: "Brüsseler Kiez", colour: "pink" },
+        { name: "Antonkiez", colour: "sage" },
+        { name: "Moabit", colour: "peach" },
+        { name: "Beusselkiez", colour: "pink" },
+        { name: "Hansaviertel", colour: "blue" },
+        { name: "Nikolaiviertel", colour: "blue" },
+        { name: "Fischerinsel", colour: "pink" },
+        { name: "Spittelmarkt", colour: "sage" },
+        { name: "Heinrich-Heine-Viertel", colour: "blue" },
+        { name: "Köllnischer Park", colour: "lavender" }
+      ] },
+    { name: { en: "Prenzlauer Berg", de: "Prenzlauer Berg" }, covered: false,
+      kieze: [
+        { name: "Kollwitzkiez", colour: "coral" },
+        { name: "Helmholtzkiez", colour: "olive" },
+        { name: "Winsviertel", colour: "blue" },
+        { name: "Bötzowviertel", colour: "pink" },
+        { name: "Arkonakiez", colour: "peach" },
+        { name: "Teutoburger Kiez", colour: "lavender" },
+        { name: "Gleimviertel", colour: "peach" },
+        { name: "Humannkiez", colour: "pink" },
+        { name: "Grüne Stadt", colour: "lavender" },
+        { name: "Mühlenviertel", colour: "teal" },
+        { name: "Ostseeplatz", colour: "blue" },
+        { name: "Blumenviertel", colour: "peach" }
+      ] },
+    { name: { en: "Lichtenberg", de: "Lichtenberg" }, covered: false,
+      kieze: [
+        { name: "Kaskelkiez", colour: "coral" },
+        { name: "Fennpfuhl", colour: "teal" },
+        { name: "Lichtenberg Stadtpark", colour: "olive" },
+        { name: "Frankfurter Allee Süd", colour: "sage" }
+      ] },
+    { name: { en: "Charlottenburg & Wilmersdorf", de: "Charlottenburg & Wilmersdorf" }, covered: false,
+      kieze: [
+        { name: "Klausenerplatzkiez", colour: "blue" },
+        { name: "Savignyplatz", colour: "coral" },
+        { name: "Lietzenseekiez", colour: "peach" },
+        { name: "Westend", colour: "lavender" },
+        { name: "Ludwigkirchkiez", colour: "pink" },
+        { name: "Güntzelkiez", colour: "blue" },
+        { name: "Jesselkiez", colour: "coral" },
+        { name: "Alt-Wilmersdorf", colour: "peach" },
+        { name: "Halensee", colour: "blue" },
+        { name: "Schmargendorf", colour: "olive" },
+        { name: "Grunewald", colour: "sage" }
+      ] }
   ],
 
   focus: [

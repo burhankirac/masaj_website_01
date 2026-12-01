@@ -10,6 +10,7 @@
       atHome: "at your place", inStudio: "studio", request: "request →", picked: "selected ✓",
       nextFree: "Next free: ", noTimes: "Message me for a time",
       kiezYes: " — yes, I come here.", kiezYesNote: "Same price, no travel fee. For now I need a massage table at your place.",
+      kiezAsk: " — not my usual area, but just ask.", kiezAskNote: "Send me a request and I'll let you know if I can come.",
       kiezOther: "Somewhere else?", kiezOtherNote: "Tell me your Kiez in the request and I'll let you know.",
       chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez", exactTime: "Exactly ", more: "Show {n} more times", fewer: "Show fewer"
     },
@@ -20,6 +21,7 @@
       atHome: "bei Ihnen", inStudio: "Studio", request: "anfragen →", picked: "ausgewählt ✓",
       nextFree: "Nächster freier Termin: ", noTimes: "Schreiben Sie mir für einen Termin",
       kiezYes: " – ja, hier komme ich hin.", kiezYesNote: "Gleicher Preis, keine Anfahrtskosten. Derzeit brauche ich eine Massageliege bei Ihnen.",
+      kiezAsk: " – nicht mein übliches Gebiet, aber fragen Sie gern.", kiezAskNote: "Schicken Sie mir eine Anfrage, dann sage ich Ihnen, ob ich kommen kann.",
       kiezOther: "Woanders?", kiezOtherNote: "Nennen Sie Ihren Kiez in der Anfrage, dann sage ich Ihnen Bescheid.",
       chooseKiez: "Ihr Kiez auswählen", otherKiez: "Anderer Kiez", exactTime: "Genau ", more: "{n} weitere Zeiten zeigen", fewer: "Weniger zeigen"
     }
@@ -146,15 +148,19 @@
   renderBoard();
   setInterval(function () { if (clockEl) clockEl.textContent = hm(Date.now()); }, 30000);
 
-  /* ---- Kiez picker ---- */
-  var COL = { pink: ["#F6D3DF", "#6E1F42"], blue: ["#D3E6F3", "#16466B"], lavender: ["#E3DBEF", "#3A2C60"], peach: ["#F9DCC0", "#6B3A0E"], sage: ["#DCE6D0", "#2F4428"], olive: ["#E8E1C6", "#4A3F16"], teal: ["#D2E4E2", "#1E4744"] };
-  var kieze = SITE.kieze || [];
-  var picker = $("[data-kieze]"), kmsg = $("[data-kiez-msg]");
+  /* ---- Districts and Kiez picker ---- */
+  var COL = { pink: ["#F6D3DF", "#6E1F42"], blue: ["#D3E6F3", "#16466B"], lavender: ["#E3DBEF", "#3A2C60"], peach: ["#F9DCC0", "#6B3A0E"], sage: ["#DCE6D0", "#2F4428"], olive: ["#E8E1C6", "#4A3F16"], teal: ["#D2E4E2", "#1E4744"], coral: ["#F6D1CA", "#7A2A20"] };
+  var districts = SITE.districts || [];
+  var dWrap = $("[data-districts]"), picker = $("[data-kieze]"), kmsg = $("[data-kiez-msg]");
   if (kiezSel) {
-    kiezSel.innerHTML = '<option value="">' + T.chooseKiez + '</option>' + kieze.map(function (k) { return '<option>' + esc(k.name) + '</option>'; }).join("") + '<option value="other">' + T.otherKiez + '</option>';
+    kiezSel.innerHTML = '<option value="">' + T.chooseKiez + '</option>' + districts.map(function (d) {
+      return '<optgroup label="' + esc(L(d.name)) + '">' + d.kieze.map(function (k) { return '<option>' + esc(k.name) + '</option>'; }).join("") + '</optgroup>';
+    }).join("") + '<option value="other">' + T.otherKiez + '</option>';
   }
-  if (picker) {
-    picker.innerHTML = kieze.map(function (k, i) {
+  function showMsg(title, note) { if (!kmsg) return; $("strong", kmsg).textContent = title; $("span", kmsg).textContent = note; kmsg.hidden = false; }
+  function renderKieze(di) {
+    var d = districts[di];
+    picker.innerHTML = d.kieze.map(function (k, i) {
       var c = COL[k.colour] || COL.lavender;
       return '<button type="button" class="kiez" aria-pressed="false" data-k="' + i + '" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(k.name) + '</button>';
     }).join("") + '<button type="button" class="kiez kiez-other" aria-pressed="false" data-k="other">' + T.otherKiez + '</button>';
@@ -163,16 +169,28 @@
         $$(".kiez", picker).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
         b.setAttribute("aria-pressed", "true");
         var other = b.getAttribute("data-k") === "other";
-        var name = other ? "" : kieze[+b.getAttribute("data-k")].name;
-        if (kmsg) {
-          $("strong", kmsg).textContent = other ? T.kiezOther : name + T.kiezYes;
-          $("span", kmsg).textContent = other ? T.kiezOtherNote : T.kiezYesNote;
-          kmsg.hidden = false;
-        }
+        var name = other ? "" : d.kieze[+b.getAttribute("data-k")].name;
+        if (other) showMsg(T.kiezOther, T.kiezOtherNote);
+        else if (d.covered) showMsg(name + T.kiezYes, T.kiezYesNote);
+        else showMsg(name + T.kiezAsk, T.kiezAskNote);
         setWhere("home");
         if (kiezSel) kiezSel.value = other ? "other" : name;
       });
     });
+  }
+  if (dWrap && picker && districts.length) {
+    dWrap.innerHTML = districts.map(function (d, i) {
+      return '<button type="button" class="district" role="tab" aria-selected="' + (i === 0) + '" data-d="' + i + '">' + esc(L(d.name)) + (d.covered ? ' <span class="dot" aria-hidden="true"></span>' : '') + '</button>';
+    }).join("");
+    $$(".district", dWrap).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$(".district", dWrap).forEach(function (x) { x.setAttribute("aria-selected", "false"); });
+        b.setAttribute("aria-selected", "true");
+        if (kmsg) kmsg.hidden = true;
+        renderKieze(+b.getAttribute("data-d"));
+      });
+    });
+    renderKieze(0);
   }
 
   /* ---- Request form ---- */
