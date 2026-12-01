@@ -27,11 +27,11 @@ window.SITE = {
 
   techniques: [
     { en: "Classic massage", de: "Klassische Massage" },
+    { en: "Deep tissue", de: "Tiefenmassage" },
     { en: "Back, neck & shoulders", de: "Rücken-Nacken-Schulter" },
     { en: "Legs & feet", de: "Bein- und Fußmassage" },
     { en: "Foot massage", de: "Fußmassage" },
     { en: "Face massage", de: "Gesichtsmassage" },
-    { en: "Deep tissue", de: "Tiefenmassage" },
     { en: "Thai massage", de: "Thaimassage" },
     { en: "Hawaiian Lomi Lomi", de: "Hawaiianische Lomi-Lomi-Massage" }
   ],
