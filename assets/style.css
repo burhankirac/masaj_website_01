@@ -226,8 +226,8 @@ details p{color:var(--soft)}
   .site-header .wrap{padding-top:12px;padding-bottom:0;row-gap:4px}
   .nav{display:contents}
   .lang{order:2}
-  .nav-links{order:3;width:100%;display:flex;flex-wrap:wrap;gap:0 2px;margin:0 -9px;padding-bottom:6px}
-  .nav-links a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 9px;font-size:14px;white-space:nowrap}
+  .nav-links{order:3;width:calc(100% + 14px);display:flex;flex-wrap:wrap;gap:0;margin:0 -7px;padding-bottom:6px}
+  .nav-links a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 7px;font-size:14px;white-space:nowrap}
   /* shorter photo */
   .hero .wrap{gap:36px}
   .portrait{max-width:340px;width:100%;justify-self:center}
