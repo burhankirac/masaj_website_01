@@ -111,6 +111,10 @@
       <div class="wrap">
         <span class="eyebrow">Wo ich hinkomme</span>
         <div class="section-head"><h2>Ist Ihr Kiez auf meiner Karte?</h2><p>Wählen Sie einen Bezirk und tippen Sie auf Ihren Kiez. Ein grüner Punkt <span class="dot" aria-hidden="true"></span> heißt: Da komme ich hin, nach Neukölln und bis etwa 30 Minuten drumherum: Kreuzberg, Treptow, Friedrichshain sowie Teile von Schöneberg, Mitte und Prenzlauer Berg. Woanders fragen Sie einfach.</p></div>
+        <form class="plz" data-plz novalidate>
+          <label for="plz-in">Sie kennen Ihren Kiez nicht? Geben Sie Ihre Postleitzahl ein</label>
+          <div class="plz-row"><input id="plz-in" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="12059"><button class="btn btn-ghost" type="submit">Prüfen</button></div>
+        </form>
         <div class="districts" role="tablist" aria-label="Bezirke" data-districts></div>
         <div class="kieze" data-kieze></div>
         <div class="kiez-msg" data-kiez-msg hidden><div><strong></strong><span></span></div><a class="btn" href="#request">Weiter zur Anfrage</a></div>
@@ -235,6 +239,7 @@
 
             <div class="field"><label for="f-message">Möchten Sie mir noch etwas mitteilen? <span class="opt">(optional)</span></label><textarea id="f-message" name="message" rows="4" placeholder="Z. B. weitere passende Tage, Etage und Klingelname, Parkmöglichkeiten." data-ph-home="Z. B. weitere passende Tage, Etage und Klingelname, Parkmöglichkeiten." data-ph-studio="Z. B. weitere passende Tage oder Zeiten."></textarea></div>
 
+            <input type="hidden" name="postcode" id="f-postcode">
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="consent"><input type="checkbox" name="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden. Siehe <a href="../datenschutz.html">Datenschutzerklärung</a>. <span class="req" aria-hidden="true">*</span></span></label>
 

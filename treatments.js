@@ -190,6 +190,26 @@ window.SITE = {
       ] }
   ],
 
+  /* POSTCODE CHECK in "Is your Kiez on my map?".
+     yes: "Yes, I come to you" (district = which district button to open, as named above)
+     maybe: "Probably yes, I'll confirm"; every other Berlin postcode: "just ask". */
+  postcodes: {
+    yes: {
+      "12043": "Neukölln", "12045": "Neukölln", "12047": "Neukölln", "12049": "Neukölln", "12051": "Neukölln",
+      "12053": "Neukölln", "12055": "Neukölln", "12057": "Neukölln", "12059": "Neukölln", "12347": "Neukölln",
+      "12359": "Neukölln", "12099": "Neukölln", "12101": "Neukölln",
+      "10961": "Kreuzberg", "10963": "Kreuzberg", "10965": "Kreuzberg", "10967": "Kreuzberg", "10969": "Kreuzberg",
+      "10997": "Kreuzberg", "10999": "Kreuzberg",
+      "12435": "Treptow", "12437": "Treptow",
+      "10243": "Friedrichshain", "10245": "Friedrichshain", "10247": "Friedrichshain", "10249": "Friedrichshain",
+      "10823": "Schöneberg & Friedenau", "10827": "Schöneberg & Friedenau", "10829": "Schöneberg & Friedenau",
+      "10781": "Schöneberg & Friedenau", "10783": "Schöneberg & Friedenau",
+      "10117": "Mitte, Wedding & Moabit", "10178": "Mitte, Wedding & Moabit", "10179": "Mitte, Wedding & Moabit",
+      "10405": "Prenzlauer Berg"
+    },
+    maybe: ["12349", "12351", "12353", "12439", "12103", "10777", "10115", "10119", "10435"]
+  },
+
   focus: [
     { id: "relax", en: "Deep relaxation", de: "Tiefe Entspannung" },
     { id: "back", en: "Back, neck & shoulders", de: "Rücken, Nacken, Schultern" },

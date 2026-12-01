@@ -126,6 +126,10 @@ a.mode strong{text-decoration:underline;text-decoration-color:var(--accent);text
 
 /* ---------- Kiez picker ---------- */
 .where-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:36px}
+.plz{margin:0 0 26px;max-width:520px}
+.plz label{display:block;font-size:15px;color:var(--soft);margin-bottom:8px}
+.plz-row{display:flex;gap:10px}
+.plz-row input{flex:1;min-width:0;min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:16px var(--body);letter-spacing:.08em}
 .districts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .district{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:500 15px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .district[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
