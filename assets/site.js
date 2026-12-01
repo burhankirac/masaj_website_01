@@ -105,6 +105,11 @@
     var now = berlinNow();
     var open = times.filter(function (t) { return (t.date + " " + t.time) > now; });
     if (nextEl) nextEl.textContent = open.length ? T.nextFree + dayLabel(open[0].date) + " · " + open[0].time : T.noTimes;
+    var note = $(".board-note");
+    if (note) {
+      if (!note.dataset.noteEmpty) note.dataset.noteEmpty = note.textContent;
+      note.textContent = open.length ? note.dataset.noteTimes : note.dataset.noteEmpty;
+    }
     boardRows.innerHTML = open.map(function (t, i) {
       return '<a class="board-row" href="#request" data-i="' + i + '"><span class="when">' + esc(dayLabel(t.date)) + '</span><span>' + esc(t.time) +
         '</span><span class="where">' + (t.where === "studio" ? T.inStudio : T.atHome) + '</span><span class="cta">' + T.request + '</span></a>';
