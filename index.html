@@ -1,16 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="night">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slow Space – Massage in Berlin · at your place or in Neukölln</title>
+  <title>Slow Space – After the day, the Spree goes quiet · Massage in Berlin Neukölln</title>
   <meta name="description" content="Mindful, unhurried, full-body wellness massage, grounded in solid technique and adapted to each person, in Berlin Neukölln. Request a session online.">
   <meta name="theme-color" content="#16182A">
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="de" href="de/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +27,6 @@
           <a href="#contact">Contact</a>
         </div>
         <div class="lang" role="group" aria-label="Language"><a href="#" hreflang="en" lang="en" aria-current="true">EN</a><a href="de/" hreflang="de" lang="de">DE</a></div>
-        <div class="theme"><button class="theme-switch" type="button" aria-label="Switch to day"><span class="theme-knob" aria-hidden="true">☾</span></button><button class="theme-auto" type="button"></button></div>
       </nav>
     </div>
   </header>
@@ -38,7 +36,7 @@
       <div class="wrap">
         <div>
           <span class="eyebrow">Mobile massage · Neukölln</span>
-          <h1>After the day,<br><em>slow down.</em></h1>
+          <h1>After the day,<br><em>the Spree goes quiet.</em></h1>
           <p class="hero-lead">Mindful, unhurried, full-body wellness massage, grounded in solid technique and adapted to each person.</p>
           <div class="hero-ctas">
             <a class="btn" href="#request">Request a session</a>
@@ -81,7 +79,7 @@
           <li><span class="stop" aria-hidden="true"></span><strong>Request</strong><span class="d">Pick a time and your Kiez, or send your wish.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Video hello</strong><span class="d">A short call to say hello before your first visit.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Confirm</strong><span class="d">Booked once you've replied to my message.</span></li>
-          <li><span class="stop" aria-hidden="true"></span><strong>Slow down</strong><span class="d">80 minutes, at your place or in the studio.</span></li>
+          <li><span class="stop" aria-hidden="true"></span><strong>Slow down</strong><span class="d">50 or 80 minutes, at your place or in the studio.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Pay afterwards</strong><span class="d">In cash or by bank transfer.</span></li>
         </ol>
       </div>
@@ -96,10 +94,8 @@
           <ul class="techniques" data-techniques></ul>
         </div>
         <div class="price-card">
-          <span class="eyebrow" style="color:var(--soft)">One session, shaped around you</span>
-          <div class="t" data-massage-meta>90-minute session · 80 min massage</div>
-          <div class="p" data-price>70 €</div>
-          <p class="small" data-price-note></p>
+          <span class="eyebrow" style="color:var(--soft)">Choose your time</span>
+          <div class="sessions" data-sessions></div>
           <p class="small" style="margin-top:12px">Pay after your session, in cash or by bank transfer. No VAT is charged (small business, § 19 UStG).</p>
           <a class="btn" href="#request" style="margin-top:22px">Request a session</a>
         </div>
@@ -150,7 +146,7 @@
           <p style="margin-top:0"><em>Certified <a href="#intouch">InTouch®</a> massage therapist · 214 teaching units</em></p>
           <p>My sessions are about relaxation and well-being: slowing down, letting go of stress and feeling at home in your body again.</p>
           <p class="small">Wellness massage for relaxation. Not a substitute for a visit to a doctor or physiotherapist.</p>
-          <p>Sessions in English, German and Turkish.</p>
+          <p>Sessions in English and German.</p>
           <details class="intouch" id="intouch">
             <summary>What is InTouch® massage?</summary>
             <p>InTouch® massage is built on the foundations of classic massage and adds modern techniques from body therapy developed over the past decades. It is taught at the <a href="https://www.intouch-massage.de/" target="_blank" rel="noopener">InTouch® Massageschule</a> in a professional training of 10 modules and 21 training days (about 214 teaching units), completed with an exam. InTouch® massages are for stress relief, relaxation and well-being, as wellness and preventive care, not for treating illness.</p>
@@ -232,6 +228,8 @@
             </div>
             <label class="consent" data-home-only><input type="checkbox" name="has_table"><span>I have a massage table at my place. <span class="opt">(optional)</span></span></label>
 
+            <div class="field"><label for="f-session">Session <span class="req" aria-hidden="true">*</span></label><select id="f-session" name="session" required></select></div>
+
             <div class="grid-2">
               <div class="field"><label for="f-date">Preferred date <span class="req" aria-hidden="true">*</span></label><input id="f-date" name="date" type="date" required></div>
               <div class="field"><label for="f-time">Preferred time</label><select id="f-time" name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Flexible</option></select></div>
@@ -266,7 +264,6 @@
           <span class="eyebrow">Ring the bell</span>
           <h2 class="h2">Or message me directly</h2>
           <p>Questions before you book? Please message me first instead of calling. I reply within 24 hours.</p>
-          <p lang="tr">Türkçe de yazabilirsiniz.</p>
         </div>
         <div>
           <div class="bell">

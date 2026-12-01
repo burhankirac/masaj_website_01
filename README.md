@@ -12,12 +12,11 @@ A static website (plain HTML, CSS and a little JavaScript) for a massage practic
 
 ## Everyday edits
 
-- **Massage duration, price, techniques and focus choices:** edit `treatments.js`. Both languages read from it.
+- **Session lengths and prices, techniques:** edit `treatments.js` (`sessions`). Both languages read from it.
 - **Free times on the departure board:** in `treatments.js`, add lines to `times`, e.g. `{ date: "2026-12-04", time: "18:30", where: "home" }` (`where` is `home` or `studio`). Past times disappear by themselves; an empty list shows "Message me for a time".
 - **Kieze in "Is your Kiez on my map?"** and in the request form: the `kieze` list in `treatments.js`.
-- **Day / night:** the site switches to night after sunset in Berlin and back after sunrise (`assets/theme.js`). Visitors can switch it themselves with the sun/moon button.
 - **Text on the pages:** edit `index.html` (English) and `de/index.html` (German). Search for `[` to find every placeholder, such as `[NAME]`, `[DISTRICT]`, `[PRICE]` and `[PHOTO]`.
-- **Colours:** at the top of `assets/style.css` (night colours first, day colours below; `--accent` is the lavender).
+- **Colours:** at the top of `assets/style.css` (`--accent` is the lavender).
 - **Photo:** `assets/burhan.jpg` (shown in black and white by the stylesheet). Replace the file to change it.
 
 You can edit any file directly on github.com (open the file and click the pencil icon). The site updates about a minute after you save.

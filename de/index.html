@@ -1,16 +1,15 @@
 <!doctype html>
-<html lang="de" data-theme="night">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slow Space – Massage in Berlin · bei Ihnen oder in Neukölln</title>
+  <title>Slow Space – Nach dem Tag wird die Spree still · Massage in Berlin-Neukölln</title>
   <meta name="description" content="Achtsame, ruhige Ganzkörper-Wellnessmassage, mit solider Technik und auf jeden Menschen abgestimmt, in Berlin-Neukölln. Termin online anfragen.">
   <meta name="theme-color" content="#16182A">
   <link rel="alternate" hreflang="en" href="../">
   <link rel="alternate" hreflang="de" href="./">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -28,7 +27,6 @@
           <a href="#contact">Kontakt</a>
         </div>
         <div class="lang" role="group" aria-label="Sprache"><a href="../" hreflang="en" lang="en">EN</a><a href="#" hreflang="de" lang="de" aria-current="true">DE</a></div>
-        <div class="theme"><button class="theme-switch" type="button" aria-label="Zum Tag wechseln"><span class="theme-knob" aria-hidden="true">☾</span></button><button class="theme-auto" type="button"></button></div>
       </nav>
     </div>
   </header>
@@ -38,7 +36,7 @@
       <div class="wrap">
         <div>
           <span class="eyebrow">Mobile Massage · Neukölln</span>
-          <h1>Nach dem Tag,<br><em>langsam werden.</em></h1>
+          <h1>Nach dem Tag<br><em>wird die Spree still.</em></h1>
           <p class="hero-lead">Achtsame, ruhige Ganzkörper-Wellnessmassage, mit solider Technik und auf jeden Menschen abgestimmt.</p>
           <div class="hero-ctas">
             <a class="btn" href="#request">Termin anfragen</a>
@@ -81,7 +79,7 @@
           <li><span class="stop" aria-hidden="true"></span><strong>Anfrage</strong><span class="d">Zeit und Kiez wählen oder Ihren Wunsch schicken.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Video-Hallo</strong><span class="d">Ein kurzer Anruf zum Kennenlernen vor dem ersten Besuch.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Bestätigung</strong><span class="d">Gebucht, sobald Sie auf meine Nachricht geantwortet haben.</span></li>
-          <li><span class="stop" aria-hidden="true"></span><strong>Langsam werden</strong><span class="d">80 Minuten, bei Ihnen oder im Studio.</span></li>
+          <li><span class="stop" aria-hidden="true"></span><strong>Langsam werden</strong><span class="d">50 oder 80 Minuten, bei Ihnen oder im Studio.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Danach bezahlen</strong><span class="d">Bar oder per Überweisung.</span></li>
         </ol>
       </div>
@@ -96,10 +94,8 @@
           <ul class="techniques" data-techniques></ul>
         </div>
         <div class="price-card">
-          <span class="eyebrow" style="color:var(--soft)">Ein Termin, ganz für Sie</span>
-          <div class="t" data-massage-meta>90-Minuten-Termin · 80 Min Massage</div>
-          <div class="p" data-price>70 €</div>
-          <p class="small" data-price-note></p>
+          <span class="eyebrow" style="color:var(--soft)">Wählen Sie Ihre Zeit</span>
+          <div class="sessions" data-sessions></div>
           <p class="small" style="margin-top:12px">Bezahlung nach der Massage, bar oder per Überweisung. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
           <a class="btn" href="#request" style="margin-top:22px">Termin anfragen</a>
         </div>
@@ -150,7 +146,7 @@
           <p style="margin-top:0"><em>Zertifizierter <a href="#intouch">InTouch®</a> Massagetherapeut · 214 Unterrichtseinheiten</em></p>
           <p>In meinen Massagen geht es um Entspannung und Wohlbefinden: langsamer werden, Stress loslassen und sich im eigenen Körper wieder zu Hause fühlen.</p>
           <p class="small">Wellness-Massage zur Entspannung. Kein Ersatz für einen Arzt- oder Physiotherapiebesuch.</p>
-          <p>Massagen auf Deutsch, Englisch und Türkisch.</p>
+          <p>Massagen auf Deutsch und Englisch.</p>
           <details class="intouch" id="intouch">
             <summary>Was ist InTouch®-Massage?</summary>
             <p>Die InTouch®-Massage baut auf den Grundlagen der klassischen Massage auf und ergänzt sie um moderne Techniken aus der Körpertherapie der letzten Jahrzehnte. Sie wird an der <a href="https://www.intouch-massage.de/" target="_blank" rel="noopener">InTouch® Massageschule</a> in einer professionellen Ausbildung mit 10 Abschnitten und 21 Trainingstagen (ca. 214 Unterrichtseinheiten) mit Abschlussprüfung vermittelt. InTouch®-Massagen dienen dem Stressabbau, der Entspannung und dem Wohlbefinden, im Rahmen von Wellness und Gesundheitsvorsorge, nicht zur Therapie von Krankheiten.</p>
@@ -232,6 +228,8 @@
             </div>
             <label class="consent" data-home-only><input type="checkbox" name="has_table"><span>Bei mir ist eine Massageliege vorhanden. <span class="opt">(optional)</span></span></label>
 
+            <div class="field"><label for="f-session">Termin <span class="req" aria-hidden="true">*</span></label><select id="f-session" name="session" required></select></div>
+
             <div class="grid-2">
               <div class="field"><label for="f-date">Wunschdatum <span class="req" aria-hidden="true">*</span></label><input id="f-date" name="date" type="date" required></div>
               <div class="field"><label for="f-time">Wunschzeit</label><select id="f-time" name="time"><option>Vormittags</option><option>Nachmittags</option><option>Abends</option><option>Flexibel</option></select></div>
@@ -266,7 +264,6 @@
           <span class="eyebrow">Klingeln</span>
           <h2 class="h2">Oder schreiben Sie mir direkt</h2>
           <p>Fragen vor der Buchung? Bitte schreiben Sie mir zuerst eine Nachricht, statt anzurufen. Ich antworte innerhalb von 24 Stunden.</p>
-          <p lang="tr">Türkçe de yazabilirsiniz.</p>
         </div>
         <div>
           <div class="bell">

@@ -14,11 +14,17 @@ window.SITE = {
 
   massage: {
     name: { en: "The Slow Space Massage", de: "Die Slow Space Massage" },
-    duration: { en: "90-minute session · 80 min massage", de: "90-Minuten-Termin · 80 Min Massage" },
-    price: "70 €",
-    priceNote: { en: "Get-to-know price until 31 January 2027, then 95 €", de: "Kennenlernpreis bis 31. Januar 2027, danach 95 €" },
     packagePrice: "280 €"
   },
+
+  /* SESSIONS: the lengths and prices shown on the page and in the request form.
+     priceNote is optional (leave it out for no note). */
+  sessions: [
+    { id: "60", duration: { en: "60-minute session · 50 min massage", de: "60-Minuten-Termin · 50 Min Massage" },
+      price: "50 €", priceNote: { en: "Get-to-know price until 31 January 2027, then 65 €", de: "Kennenlernpreis bis 31. Januar 2027, danach 65 €" } },
+    { id: "90", duration: { en: "90-minute session · 80 min massage", de: "90-Minuten-Termin · 80 Min Massage" },
+      price: "80 €" }
+  ],
 
   techniques: [
     { en: "Classic massage", de: "Klassische Massage" },

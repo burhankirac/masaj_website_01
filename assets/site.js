@@ -9,8 +9,6 @@
       subject: "New session request", studio: "Studio", home: "At the client's place",
       atHome: "at your place", inStudio: "studio", request: "request →", picked: "selected ✓",
       nextFree: "Next free: ", noTimes: "Message me for a time",
-      autoNight: "auto · night from ", autoDay: "auto · day from ", backAuto: "back to auto",
-      toDay: "Switch to day", toNight: "Switch to night",
       kiezYes: " — yes, I come here.", kiezYesNote: "Same price, no travel fee. For now I need a massage table at your place.",
       kiezOther: "Somewhere else?", kiezOtherNote: "Tell me your Kiez in the request and I'll let you know.",
       chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez", exactTime: "Exactly "
@@ -21,8 +19,6 @@
       subject: "Neue Terminanfrage", studio: "Studio", home: "Hausbesuch",
       atHome: "bei Ihnen", inStudio: "Studio", request: "anfragen →", picked: "ausgewählt ✓",
       nextFree: "Nächster freier Termin: ", noTimes: "Schreiben Sie mir für einen Termin",
-      autoNight: "auto · Nacht ab ", autoDay: "auto · Tag ab ", backAuto: "zurück zu auto",
-      toDay: "Zum Tag wechseln", toNight: "Zur Nacht wechseln",
       kiezYes: " – ja, hier komme ich hin.", kiezYesNote: "Gleicher Preis, keine Anfahrtskosten. Derzeit brauche ich eine Massageliege bei Ihnen.",
       kiezOther: "Woanders?", kiezOtherNote: "Nennen Sie Ihren Kiez in der Anfrage, dann sage ich Ihnen Bescheid.",
       chooseKiez: "Ihr Kiez auswählen", otherKiez: "Anderer Kiez", exactTime: "Genau "
@@ -41,25 +37,6 @@
     return p.year + "-" + p.month + "-" + p.day + " " + (p.hour === "24" ? "00" : p.hour) + ":" + p.minute;
   }
 
-  /* ---- Day / night switch ---- */
-  var TH = window.SS_THEME;
-  var sw = $(".theme-switch"), autoBtn = $(".theme-auto");
-  function syncTheme() {
-    if (!TH) return;
-    var t = TH.apply(), now = Date.now(), s = TH.sun(now);
-    if (sw) { sw.setAttribute("aria-label", t === "night" ? T.toDay : T.toNight); sw.setAttribute("aria-pressed", t === "night" ? "true" : "false"); $(".theme-knob", sw).textContent = t === "night" ? "☾" : "☀"; }
-    if (autoBtn) {
-      var manual = TH.isManual();
-      autoBtn.setAttribute("data-manual", manual ? "true" : "false");
-      autoBtn.disabled = !manual;
-      if (manual) autoBtn.textContent = T.backAuto;
-      else if (TH.auto(now) === "night") autoBtn.textContent = T.autoDay + hm(now > s.set ? TH.sun(now + 864e5).rise : s.rise);
-      else autoBtn.textContent = T.autoNight + hm(s.set);
-    }
-  }
-  if (sw) sw.addEventListener("click", function () { TH.set(document.documentElement.getAttribute("data-theme") === "night" ? "day" : "night"); syncTheme(); });
-  if (autoBtn) autoBtn.addEventListener("click", function () { TH.set(null); syncTheme(); });
-  syncTheme();
 
   /* ---- Sticky header ---- */
   var header = $(".site-header");
@@ -87,11 +64,21 @@
     });
   });
 
-  /* ---- The massage ---- */
-  var M = SITE.massage || {};
-  $$("[data-massage-meta]").forEach(function (el) { el.textContent = M.duration ? (M.duration[lang] || M.duration.en) : ""; });
-  $$("[data-price]").forEach(function (el) { el.textContent = M.price || ""; });
-  $$("[data-price-note]").forEach(function (el) { el.textContent = M.priceNote ? (M.priceNote[lang] || M.priceNote.en) : ""; });
+  /* ---- Sessions and prices ---- */
+  var sessions = SITE.sessions || [];
+  function L(o) { return o ? (o[lang] || o.en || o) : ""; }
+  $$("[data-sessions]").forEach(function (el) {
+    el.innerHTML = sessions.map(function (x) {
+      return '<div class="session"><div class="session-row"><span class="t">' + esc(L(x.duration)) + '</span><span class="p">' + esc(x.price) + '</span></div>' +
+        (x.priceNote ? '<p class="small">' + esc(L(x.priceNote)) + '</p>' : '') + '</div>';
+    }).join("");
+  });
+  var sessSel = $("#f-session");
+  if (sessSel) {
+    sessSel.innerHTML = sessions.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(L(x.duration)) + ' · ' + esc(x.price) + '</option>'; }).join("");
+    var sp = new URLSearchParams(window.location.search).get("session");
+    if (sp && $('option[value="' + sp + '"]', sessSel)) sessSel.value = sp;
+  }
   $$("[data-techniques]").forEach(function (el) {
     el.innerHTML = (SITE.techniques || []).map(function (t) { return "<li>" + esc(t[lang] || t.en) + "</li>"; }).join("");
   });
@@ -138,7 +125,7 @@
     });
   }
   renderBoard();
-  setInterval(function () { if (clockEl) clockEl.textContent = hm(Date.now()); syncTheme(); }, 30000);
+  setInterval(function () { if (clockEl) clockEl.textContent = hm(Date.now()); }, 30000);
 
   /* ---- Kiez picker ---- */
   var COL = { pink: ["#F6D3DF", "#6E1F42"], blue: ["#D3E6F3", "#16466B"], lavender: ["#E3DBEF", "#3A2C60"], peach: ["#F9DCC0", "#6B3A0E"], sage: ["#DCE6D0", "#2F4428"], olive: ["#E8E1C6", "#4A3F16"], teal: ["#D2E4E2", "#1E4744"] };
@@ -201,6 +188,7 @@
         from_name: "Slow Space website",
         replyto: fd.get("email"),
         "Name": fd.get("name"), "Email": fd.get("email"), "Phone": fd.get("phone") || "–",
+        "Session": sessSel ? sessSel.options[sessSel.selectedIndex].text : "–",
         "Where": home ? T.home : T.studio,
         "Kiez": home ? kz : "–",
         "Address": home ? fd.get("address") : "–",
