@@ -33,6 +33,32 @@ window.SITE = {
     { en: "Legs & feet", de: "Bein- und Fußmassage" }
   ],
 
+  /* FREE TIMES on the departure board. One line per time:
+       { date: "2026-12-04", time: "18:30", where: "home" }   (where: "home" or "studio")
+     Past times disappear by themselves. Leave the list empty [] to show
+     "message me for a time" instead. */
+  times: [
+  ],
+
+  /* KIEZE in "Is your Kiez on my map?" and in the request form.
+     colour: pink, blue, lavender, peach, sage, olive or teal */
+  kieze: [
+    { name: "Reuterkiez", colour: "lavender" },
+    { name: "Donaukiez", colour: "teal" },
+    { name: "Wildenbruchkiez", colour: "olive" },
+    { name: "Harzer Kiez", colour: "blue" },
+    { name: "Schillerkiez", colour: "pink" },
+    { name: "Rollbergkiez", colour: "olive" },
+    { name: "Rixdorf", colour: "pink" },
+    { name: "Körnerkiez", colour: "blue" },
+    { name: "Warthekiez", colour: "sage" },
+    { name: "Kranoldkiez", colour: "olive" },
+    { name: "Flughafenkiez", colour: "blue" },
+    { name: "Germaniagarten", colour: "peach" },
+    { name: "Köllnische Heide", colour: "teal" },
+    { name: "Britz", colour: "sage" }
+  ],
+
   focus: [
     { id: "relax", en: "Deep relaxation", de: "Tiefe Entspannung" },
     { id: "back", en: "Back, neck & shoulders", de: "Rücken, Nacken, Schultern" },

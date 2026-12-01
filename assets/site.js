@@ -1,226 +1,221 @@
 (function () {
   "use strict";
-  var SITE = window.SITE || { treatments: [] };
+  var SITE = window.SITE || {};
   var lang = (document.documentElement.lang || "en").slice(0, 2) === "de" ? "de" : "en";
   var T = {
     en: {
-      request: "Request", requestName: "Request {name}", notSure: "Not sure yet",
-      sending: "Sending…", notReady: "The request form isn't connected yet. Please contact us by email for now.",
-      failed: "Sorry, something went wrong. Please try again or contact us by email.",
-      subject: "New session request", studio: "Studio", home: "At the client's place"
+      sending: "Sending…", notReady: "The request form isn't connected yet. Please write to hallo@slowspace-neukoelln.de for now.",
+      failed: "Sorry, something went wrong. Please try again or write to hallo@slowspace-neukoelln.de.",
+      subject: "New session request", studio: "Studio", home: "At the client's place",
+      atHome: "at your place", inStudio: "studio", request: "request →", picked: "selected ✓",
+      nextFree: "Next free: ", noTimes: "Message me for a time",
+      autoNight: "auto · night from ", autoDay: "auto · day from ", backAuto: "back to auto",
+      toDay: "Switch to day", toNight: "Switch to night",
+      kiezYes: " — yes, I come here.", kiezYesNote: "Same price, no travel fee. For now I need a massage table at your place.",
+      kiezOther: "Somewhere else?", kiezOtherNote: "Tell me your Kiez in the request and I'll let you know.",
+      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez", exactTime: "Exactly "
     },
     de: {
-      request: "Anfragen", requestName: "{name} anfragen", notSure: "Noch unsicher",
-      sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreiben Sie vorerst eine E-Mail.",
-      failed: "Leider hat etwas nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie eine E-Mail.",
-      subject: "Neue Terminanfrage", studio: "Studio", home: "Hausbesuch"
+      sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreiben Sie vorerst an hallo@slowspace-neukoelln.de.",
+      failed: "Leider hat etwas nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an hallo@slowspace-neukoelln.de.",
+      subject: "Neue Terminanfrage", studio: "Studio", home: "Hausbesuch",
+      atHome: "bei Ihnen", inStudio: "Studio", request: "anfragen →", picked: "ausgewählt ✓",
+      nextFree: "Nächster freier Termin: ", noTimes: "Schreiben Sie mir für einen Termin",
+      autoNight: "auto · Nacht ab ", autoDay: "auto · Tag ab ", backAuto: "zurück zu auto",
+      toDay: "Zum Tag wechseln", toNight: "Zur Nacht wechseln",
+      kiezYes: " – ja, hier komme ich hin.", kiezYesNote: "Gleicher Preis, keine Anfahrtskosten. Derzeit brauche ich eine Massageliege bei Ihnen.",
+      kiezOther: "Woanders?", kiezOtherNote: "Nennen Sie Ihren Kiez in der Anfrage, dann sage ich Ihnen Bescheid.",
+      chooseKiez: "Ihr Kiez auswählen", otherKiez: "Anderer Kiez", exactTime: "Genau "
     }
   }[lang];
-
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-    });
+  var TZ = "Europe/Berlin";
+  var locale = lang === "de" ? "de-DE" : "en-GB";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function hm(ms) { return new Date(ms).toLocaleTimeString("de-DE", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }); }
+  function berlinNow() {
+    var p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + "-" + p.month + "-" + p.day + " " + (p.hour === "24" ? "00" : p.hour) + ":" + p.minute;
   }
-  function nameOf(t) { return t.name[lang] || t.name.en; }
-  var bookPage = document.body.getAttribute("data-book-page") || "book.html";
 
+  /* ---- Day / night switch ---- */
+  var TH = window.SS_THEME;
+  var sw = $(".theme-switch"), autoBtn = $(".theme-auto");
+  function syncTheme() {
+    if (!TH) return;
+    var t = TH.apply(), now = Date.now(), s = TH.sun(now);
+    if (sw) { sw.setAttribute("aria-label", t === "night" ? T.toDay : T.toNight); sw.setAttribute("aria-pressed", t === "night" ? "true" : "false"); $(".theme-knob", sw).textContent = t === "night" ? "☾" : "☀"; }
+    if (autoBtn) {
+      var manual = TH.isManual();
+      autoBtn.setAttribute("data-manual", manual ? "true" : "false");
+      autoBtn.disabled = !manual;
+      if (manual) autoBtn.textContent = T.backAuto;
+      else if (TH.auto(now) === "night") autoBtn.textContent = T.autoDay + hm(now > s.set ? TH.sun(now + 864e5).rise : s.rise);
+      else autoBtn.textContent = T.autoNight + hm(s.set);
+    }
+  }
+  if (sw) sw.addEventListener("click", function () { TH.set(document.documentElement.getAttribute("data-theme") === "night" ? "day" : "night"); syncTheme(); });
+  if (autoBtn) autoBtn.addEventListener("click", function () { TH.set(null); syncTheme(); });
+  syncTheme();
 
-  /* ---- Sticky header: slimmer once the page is scrolled ---- */
-  var header = document.querySelector(".site-header");
+  /* ---- Sticky header ---- */
+  var header = $(".site-header");
   if (header) {
-    /* Two thresholds so the header can't flip back and forth when it changes height */
-    var onScroll = function () {
-      var y = window.scrollY;
-      if (y > 40) header.classList.add("scrolled");
-      else if (y < 5) header.classList.remove("scrolled");
-    };
-    /* Logo: back to the very top (no jump to an element inside the fixed header) */
-    var logo = header.querySelector('.logo[href="#"]');
+    var onScroll = function () { var y = window.scrollY; if (y > 40) header.classList.add("scrolled"); else if (y < 5) header.classList.remove("scrolled"); };
+    var logo = $('.logo[href="#"]', header);
     if (logo) logo.addEventListener("click", function (e) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" });
       if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
     });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
 
-
-
-  /* ---- Opened at a section (e.g. after a language switch): jump there instantly, no slow scroll ---- */
-  if (window.location.hash && document.getElementById(window.location.hash.slice(1))) {
-    var root = document.documentElement;
-    root.style.scrollBehavior = "auto";
-    document.getElementById(window.location.hash.slice(1)).scrollIntoView();
-    window.addEventListener("load", function () {
-      document.getElementById(window.location.hash.slice(1)).scrollIntoView();
-      setTimeout(function () { root.style.scrollBehavior = ""; }, 50);
-    });
-  }
-
-  /* ---- Language switch: stay in the same section instead of jumping to the top ---- */
-  Array.prototype.forEach.call(document.querySelectorAll(".lang a"), function (a) {
+  /* ---- Language switch: stay in the same section ---- */
+  $$(".lang a").forEach(function (a) {
     if (a.getAttribute("aria-current") === "true") return;
     a.addEventListener("click", function (e) {
-      /* Request page: remember scroll position and what was already typed */
-      var rf = document.getElementById("request-form");
-      if (rf) {
-        try {
-          var fields = {};
-          Array.prototype.forEach.call(rf.elements, function (el) {
-            if (!el.name || el.name === "botcheck" || el.name === "consent") return;
-            if (el.type === "radio") { if (el.checked) fields[el.name] = el.value; }
-            else if (el.type === "checkbox") fields[el.name] = el.checked;
-            else if (el.tagName === "SELECT") fields[el.name] = el.selectedIndex;
-            else fields[el.name] = el.value;
-          });
-          sessionStorage.setItem("ss-request", JSON.stringify({ y: window.scrollY, fields: fields, t: Date.now() }));
-        } catch (err) {}
-        return;
-      }
-      var sections = document.querySelectorAll("main section[id]");
+      var sections = $$("main section[id]");
       if (!sections.length || window.scrollY < 80) return;
       var current = null;
-      Array.prototype.forEach.call(sections, function (sec) {
-        if (sec.getBoundingClientRect().top <= window.innerHeight * 0.35) current = sec;
-      });
+      sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= window.innerHeight * 0.35) current = sec; });
       if (!current) return;
       e.preventDefault();
       window.location.href = a.getAttribute("href").split("#")[0] + "#" + current.id;
     });
   });
 
-  /* ---- The massage on the home page ---- */
+  /* ---- The massage ---- */
   var M = SITE.massage || {};
-  Array.prototype.forEach.call(document.querySelectorAll("[data-massage-meta]"), function (el) {
-    var dur = M.duration ? (M.duration[lang] || M.duration.en || M.duration) : "";
-    el.textContent = dur + " · " + (M.price || "");
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-price]"), function (el) {
-    el.textContent = M.price || "";
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-package-price]"), function (el) {
-    el.textContent = M.packagePrice || "";
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-price-note]"), function (el) {
-    el.textContent = M.priceNote ? (M.priceNote[lang] || M.priceNote.en) : "";
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-techniques]"), function (el) {
-    el.innerHTML = (SITE.techniques || []).map(function (t) {
-      return "<li>" + esc(t[lang] || t.en) + "</li>";
-    }).join("");
+  $$("[data-massage-meta]").forEach(function (el) { el.textContent = M.duration ? (M.duration[lang] || M.duration.en) : ""; });
+  $$("[data-price]").forEach(function (el) { el.textContent = M.price || ""; });
+  $$("[data-price-note]").forEach(function (el) { el.textContent = M.priceNote ? (M.priceNote[lang] || M.priceNote.en) : ""; });
+  $$("[data-techniques]").forEach(function (el) {
+    el.innerHTML = (SITE.techniques || []).map(function (t) { return "<li>" + esc(t[lang] || t.en) + "</li>"; }).join("");
   });
 
-  /* ---- Focus selects (home box + request form) ---- */
-  Array.prototype.forEach.call(document.querySelectorAll("select[data-focus]"), function (sel) {
-    sel.innerHTML = (SITE.focus || []).map(function (f) {
-      return '<option value="' + esc(f.id) + '">' + esc(f[lang] || f.en) + '</option>';
+  /* ---- Request form elements (used by the board and the Kiez picker) ---- */
+  var form = $("#request-form");
+  var kiezSel = $("#f-kiez"), dateIn = $("#f-date"), timeSel = $("#f-time");
+  function setWhere(v) {
+    if (!form) return;
+    var r = $('input[name=where][value="' + v + '"]', form);
+    if (r) { r.checked = true; r.dispatchEvent(new Event("change")); }
+  }
+
+  /* ---- Departure board ---- */
+  var boardRows = $("[data-board]"), nextEl = $("[data-next]"), clockEl = $("[data-clock]");
+  var times = (SITE.times || []).slice().sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  function dayLabel(date) {
+    var d = new Date(date + "T12:00:00Z");
+    return d.toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }).replace(".", "") + " " + date.slice(8, 10) + "." + date.slice(5, 7);
+  }
+  function renderBoard() {
+    if (clockEl) clockEl.textContent = hm(Date.now());
+    if (!boardRows) return;
+    var now = berlinNow();
+    var open = times.filter(function (t) { return (t.date + " " + t.time) > now; });
+    if (nextEl) nextEl.textContent = open.length ? T.nextFree + dayLabel(open[0].date) + " · " + open[0].time : T.noTimes;
+    boardRows.innerHTML = open.map(function (t, i) {
+      return '<a class="board-row" href="#request" data-i="' + i + '"><span class="when">' + esc(dayLabel(t.date)) + '</span><span>' + esc(t.time) +
+        '</span><span class="where">' + (t.where === "studio" ? T.inStudio : T.atHome) + '</span><span class="cta">' + T.request + '</span></a>';
     }).join("");
-  });
+    $$(".board-row", boardRows).forEach(function (row) {
+      row.addEventListener("click", function () {
+        var t = open[+row.getAttribute("data-i")];
+        $$(".board-row", boardRows).forEach(function (r) { r.classList.remove("on"); $(".cta", r).textContent = T.request; });
+        row.classList.add("on"); $(".cta", row).textContent = T.picked;
+        setWhere(t.where === "studio" ? "studio" : "home");
+        if (dateIn) dateIn.value = t.date;
+        if (timeSel) {
+          var opt = $('option[data-exact]', timeSel);
+          if (!opt) { opt = document.createElement("option"); opt.setAttribute("data-exact", ""); timeSel.insertBefore(opt, timeSel.firstChild); }
+          opt.value = t.time; opt.textContent = T.exactTime + t.time; timeSel.value = t.time;
+        }
+      });
+    });
+  }
+  renderBoard();
+  setInterval(function () { if (clockEl) clockEl.textContent = hm(Date.now()); syncTheme(); }, 30000);
+
+  /* ---- Kiez picker ---- */
+  var COL = { pink: ["#F6D3DF", "#6E1F42"], blue: ["#D3E6F3", "#16466B"], lavender: ["#E3DBEF", "#3A2C60"], peach: ["#F9DCC0", "#6B3A0E"], sage: ["#DCE6D0", "#2F4428"], olive: ["#E8E1C6", "#4A3F16"], teal: ["#D2E4E2", "#1E4744"] };
+  var kieze = SITE.kieze || [];
+  var picker = $("[data-kieze]"), kmsg = $("[data-kiez-msg]");
+  if (kiezSel) {
+    kiezSel.innerHTML = '<option value="">' + T.chooseKiez + '</option>' + kieze.map(function (k) { return '<option>' + esc(k.name) + '</option>'; }).join("") + '<option value="other">' + T.otherKiez + '</option>';
+  }
+  if (picker) {
+    picker.innerHTML = kieze.map(function (k, i) {
+      var c = COL[k.colour] || COL.lavender;
+      return '<button type="button" class="kiez" aria-pressed="false" data-k="' + i + '" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(k.name) + '</button>';
+    }).join("") + '<button type="button" class="kiez kiez-other" aria-pressed="false" data-k="other">' + T.otherKiez + '</button>';
+    $$(".kiez", picker).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$(".kiez", picker).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        var other = b.getAttribute("data-k") === "other";
+        var name = other ? "" : kieze[+b.getAttribute("data-k")].name;
+        if (kmsg) {
+          $("strong", kmsg).textContent = other ? T.kiezOther : name + T.kiezYes;
+          $("span", kmsg).textContent = other ? T.kiezOtherNote : T.kiezYesNote;
+          kmsg.hidden = false;
+        }
+        setWhere("home");
+        if (kiezSel) kiezSel.value = other ? "other" : name;
+      });
+    });
+  }
 
   /* ---- Request form ---- */
-  var form = document.getElementById("request-form");
   if (form) {
     var params = new URLSearchParams(window.location.search);
-    var fParam = params.get("focus");
-    var fSel = form.querySelector("select[name=focus]");
-    if (fParam && fSel && fSel.querySelector('option[value="' + CSS.escape(fParam) + '"]')) fSel.value = fParam;
     var wParam = params.get("where");
-    if (wParam === "home" || wParam === "studio") {
-      var r = form.querySelector('input[name=where][value="' + wParam + '"]');
-      if (r) r.checked = true;
-    }
-
-    var dateInput = form.querySelector("input[type=date]");
-    if (dateInput) {
-      var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-      dateInput.min = d.toISOString().slice(0, 10);
-    }
-
-    var addrWrap = document.getElementById("address-field");
-    var addr = form.querySelector("input[name=address]");
+    if (wParam === "home" || wParam === "studio") setWhere(wParam);
+    if (dateIn) { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); dateIn.min = d.toISOString().slice(0, 10); }
     function syncWhere() {
-      var w = form.querySelector("input[name=where]:checked") || form.querySelector("input[name=where]");
+      var w = $("input[name=where]:checked", form) || $("input[name=where]", form);
       var home = w.value === "home";
-      var msg = document.getElementById("f-message");
+      var msg = $("#f-message");
       if (msg && msg.dataset.phHome) msg.placeholder = home ? msg.dataset.phHome : msg.dataset.phStudio;
-      addrWrap.hidden = !home;
-      var tableWrap = document.getElementById("table-field");
-      if (tableWrap) {
-        tableWrap.hidden = !home;
-      }
-      addr.required = home;
-      Array.prototype.forEach.call(form.querySelectorAll("[data-home-only]"), function (el) { el.hidden = !home; });
+      $$("[data-home-only]", form).forEach(function (el) { el.hidden = !home; });
+      var addr = $("input[name=address]", form); if (addr) addr.required = home;
     }
-    Array.prototype.forEach.call(form.querySelectorAll("input[name=where]"), function (r) {
-      r.addEventListener("change", syncWhere);
-    });
+    $$("input[name=where]", form).forEach(function (r) { r.addEventListener("change", syncWhere); });
     syncWhere();
 
-    /* Coming from the other language: restore what was typed and the scroll position, instantly */
-    try {
-      var saved = JSON.parse(sessionStorage.getItem("ss-request") || "null");
-      sessionStorage.removeItem("ss-request");
-      if (saved && Date.now() - saved.t < 60000) {
-        Array.prototype.forEach.call(form.elements, function (el) {
-          if (!el.name || !(el.name in saved.fields)) return;
-          var v = saved.fields[el.name];
-          if (el.type === "radio") el.checked = (el.value === v);
-          else if (el.type === "checkbox") el.checked = !!v;
-          else if (el.tagName === "SELECT") el.selectedIndex = v;
-          else el.value = v;
-        });
-        syncWhere();
-        var rootEl = document.documentElement;
-        rootEl.style.scrollBehavior = "auto";
-        window.scrollTo(0, saved.y);
-        window.addEventListener("load", function () {
-          window.scrollTo(0, saved.y);
-          setTimeout(function () { rootEl.style.scrollBehavior = ""; }, 50);
-        });
-      }
-    } catch (err) {}
-
-    var status = document.getElementById("form-status");
-    var btn = form.querySelector("button[type=submit]");
+    var status = $("#form-status"), btn = $("button[type=submit]", form);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      if (!SITE.formAccessKey || SITE.formAccessKey.indexOf("YOUR-") === 0) {
-        status.textContent = T.notReady; status.className = "form-status error"; return;
-      }
+      if (!SITE.formAccessKey || SITE.formAccessKey.indexOf("YOUR-") === 0) { status.textContent = T.notReady; status.className = "form-status error"; return; }
       var fd = new FormData(form);
       if (fd.get("botcheck")) return;
-      var where = fd.get("where") === "home" ? T.home : T.studio;
+      var home = fd.get("where") === "home";
+      var kz = fd.get("kiez") === "other" ? T.otherKiez : (fd.get("kiez") || "–");
       var payload = {
         access_key: SITE.formAccessKey,
         subject: T.subject + " · " + fd.get("date"),
         from_name: "Slow Space website",
         replyto: fd.get("email"),
-        "Name": fd.get("name"),
-        "Email": fd.get("email"),
-        "Phone": fd.get("phone") || "–",
-        "Where": where,
-        "Address": fd.get("where") === "home" ? fd.get("address") : "–",
-        "Massage table": fd.get("where") === "home" ? (fd.get("has_table") ? "yes" : "no") : "–",
-        "Preferred date": fd.get("date"),
-        "Preferred time": fd.get("time"),
-        "Message": fd.get("message") || "–",
-        "Language": lang.toUpperCase()
+        "Name": fd.get("name"), "Email": fd.get("email"), "Phone": fd.get("phone") || "–",
+        "Where": home ? T.home : T.studio,
+        "Kiez": home ? kz : "–",
+        "Address": home ? fd.get("address") : "–",
+        "Massage table": home ? (fd.get("has_table") ? "yes" : "no") : "–",
+        "Preferred date": fd.get("date"), "Preferred time": fd.get("time"),
+        "Message": fd.get("message") || "–", "Language": lang.toUpperCase()
       };
       btn.disabled = true; var label = btn.textContent; btn.textContent = T.sending;
       status.textContent = ""; status.className = "form-status";
       fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
+        method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload)
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (!res.success) throw new Error(res.message || "error");
         form.hidden = true;
-        var ok = document.getElementById("form-success");
-        ok.hidden = false; ok.focus();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        var ok = $("#form-success"); ok.hidden = false; ok.focus();
       }).catch(function () {
         status.textContent = T.failed; status.className = "form-status error";
         btn.disabled = false; btn.textContent = label;
@@ -228,6 +223,5 @@
     });
   }
 
-  var y = document.getElementById("year");
-  if (y) y.textContent = new Date().getFullYear();
+  var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
 })();

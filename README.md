@@ -6,25 +6,25 @@ A static website (plain HTML, CSS and a little JavaScript) for a massage practic
 |---|---|
 | English home page | `index.html` |
 | German home page | `de/index.html` |
-| Request form (EN / DE) | `book.html` / `de/book.html` |
+| Request form (EN / DE) | on the home pages (`#request`); `book.html` / `de/book.html` only forward there |
 | Impressum | `impressum.html` |
 | Datenschutz | `datenschutz.html` |
 
 ## Everyday edits
 
 - **Massage duration, price, techniques and focus choices:** edit `treatments.js`. Both languages read from it.
+- **Free times on the departure board:** in `treatments.js`, add lines to `times`, e.g. `{ date: "2026-12-04", time: "18:30", where: "home" }` (`where` is `home` or `studio`). Past times disappear by themselves; an empty list shows "Message me for a time".
+- **Kieze in "Is your Kiez on my map?"** and in the request form: the `kieze` list in `treatments.js`.
+- **Day / night:** the site switches to night after sunset in Berlin and back after sunrise (`assets/theme.js`). Visitors can switch it themselves with the sun/moon button.
 - **Text on the pages:** edit `index.html` (English) and `de/index.html` (German). Search for `[` to find every placeholder, such as `[NAME]`, `[DISTRICT]`, `[PRICE]` and `[PHOTO]`.
-- **Colours:** at the top of `assets/style.css` (`--accent` is the amber).
-- **Photo:** put e.g. `photo.jpg` into `assets/`, then in both home pages replace
-  `<div class="photo" ...>[PHOTO]</div>` with
-  `<div class="photo"><img src="assets/photo.jpg" alt="..." width="600" height="800" loading="lazy"></div>`
-  (in `de/index.html` the path is `../assets/photo.jpg`).
+- **Colours:** at the top of `assets/style.css` (night colours first, day colours below; `--accent` is the lavender).
+- **Photo:** `assets/burhan.jpg` (shown in black and white by the stylesheet). Replace the file to change it.
 
 You can edit any file directly on github.com (open the file and click the pencil icon). The site updates about a minute after you save.
 
 ## Session requests (Web3Forms)
 
-Customers request a session on `book.html` (German: `de/book.html`). The request is emailed to you, and you confirm by email or phone.
+Customers request a session in the form at the bottom of the home page (German: `de/`). The request is emailed to you, and you confirm by email or phone.
 
 1. Go to **web3forms.com**, enter the email address where requests should arrive, and copy the **access key** they email you.
 2. Paste it into `formAccessKey` at the top of `treatments.js`.
@@ -34,10 +34,10 @@ Free plan: 250 requests per month. Until the key is set, the form shows a "not c
 
 ## Fonts (self-hosted, for GDPR)
 
-The site uses **Italiana** (headings) and **Figtree** (text). For privacy reasons in Germany they are not loaded from Google. Instead, download them once and put them into `fonts/`:
+The site uses **Instrument Serif** (headings, regular and italic) and **Inter** (text, 400 and 500). For privacy reasons in Germany they are not loaded from Google. Instead, download them once and put them into `fonts/`:
 
-1. Open https://gwfh.mranftl.com/fonts, choose **Italiana** (regular) and **Figtree** (regular and 600), charset *latin*, format *woff2*.
-2. Rename the files to `italiana-regular.woff2`, `figtree-regular.woff2` and `figtree-600.woff2`, then upload them to the `fonts/` folder.
+1. Open https://gwfh.mranftl.com/fonts, choose **Instrument Serif** (regular and italic) and **Inter** (regular and 500), charset *latin*, format *woff2*.
+2. Rename the files to `instrument-serif-regular.woff2`, `instrument-serif-italic.woff2`, `inter-regular.woff2` and `inter-500.woff2`, then upload them to the `fonts/` folder.
 
 Until then, the site falls back to similar system fonts.
 
