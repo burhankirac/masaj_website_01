@@ -3,8 +3,8 @@
    Both the English and the German page read from here.
    ---------------------------------------------------------------------
    formAccessKey : the key from web3forms.com (requests are emailed to you)
-   massage       : the one Slow Space Massage. duration, price, priceNote
-                   and packagePrice (4 sessions) are shown as written
+   massage       : the name of the Slow Space Massage
+   sessions      : the session lengths and prices
    techniques    : the techniques listed under the massage
    focus         : the choices in "What would you like the focus to be?"
    ===================================================================== */
@@ -14,7 +14,6 @@ window.SITE = {
 
   massage: {
     name: { en: "The Slow Space Massage", de: "Die Slow Space Massage" },
-    packagePrice: "280 €"
   },
 
   /* SESSIONS: the lengths and prices shown on the page and in the request form.

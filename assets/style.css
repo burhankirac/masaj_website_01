@@ -137,12 +137,6 @@ details.intouch{margin-top:22px;border-top:1px solid var(--line);padding-top:14p
 details summary{cursor:pointer;font-weight:500}
 details p{color:var(--soft)}
 
-/* ---------- Kiez-Pass ---------- */
-.pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:64px;align-items:center}
-.pass p{color:var(--soft)}
-.stamps{display:flex;flex-wrap:wrap;gap:16px}
-.stamps span{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;text-align:center}
-.stamps .open{border:2px dashed var(--soft);color:var(--soft);font-weight:400}
 
 /* ---------- FAQ ---------- */
 .faq details{border-top:1px solid var(--line);padding:18px 0}
