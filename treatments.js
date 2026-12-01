@@ -173,13 +173,6 @@ window.SITE = {
         { name: "Ostseeplatz", colour: "blue" },
         { name: "Blumenviertel", colour: "peach" }
       ] },
-    { name: { en: "Lichtenberg", de: "Lichtenberg" }, covered: false,
-      kieze: [
-        { name: "Kaskelkiez", colour: "coral" },
-        { name: "Fennpfuhl", colour: "teal" },
-        { name: "Lichtenberg Stadtpark", colour: "olive" },
-        { name: "Frankfurter Allee Süd", colour: "sage" }
-      ] },
     { name: { en: "Charlottenburg & Wilmersdorf", de: "Charlottenburg & Wilmersdorf" }, covered: false,
       kieze: [
         { name: "Klausenerplatzkiez", colour: "blue" },
