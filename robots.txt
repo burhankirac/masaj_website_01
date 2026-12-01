@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /book.html
+Disallow: /de/book.html
+
+Sitemap: https://slowspace-neukoelln.de/sitemap.xml

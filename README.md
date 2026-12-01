@@ -36,8 +36,7 @@ Free plan: 250 requests per month. Until the key is set, the form shows a "not c
 
 The site uses **Instrument Serif** (headings, regular and italic) and **Inter** (text, 400 and 500). For privacy reasons in Germany they are not loaded from Google. Instead, download them once and put them into `fonts/`:
 
-1. Open https://gwfh.mranftl.com/fonts, choose **Instrument Serif** (regular and italic) and **Inter** (regular and 500), charset *latin*, format *woff2*.
-2. Rename the files to `instrument-serif-regular.woff2`, `instrument-serif-italic.woff2`, `inter-regular.woff2` and `inter-500.woff2`, then upload them to the `fonts/` folder.
+The font files are already in the `fonts/` folder (`instrument-serif-regular.woff`, `instrument-serif-italic.woff`, `inter-regular.woff`, `inter-500.woff`), reduced to Latin characters. Both fonts use the SIL Open Font License.
 
 Until then, the site falls back to similar system fonts.
 
@@ -54,3 +53,9 @@ Repository → **Settings → Pages** → *Build and deployment*: **Deploy from 
 ## After changing CSS or JS
 
 The pages load `assets/style.css`, `assets/site.js` and `treatments.js` with `?v=…` at the end. When you change one of these files, change that number in all HTML pages (any new number works, e.g. today's date and time). Visitors' browsers then load the new version straight away instead of an old saved copy.
+
+## Link previews and Google
+
+- Preview images for WhatsApp, Instagram, Telegram etc.: `assets/og-home.png`, `assets/og-home-de.png`, `assets/og-events.png`, `assets/og-events-de.png` (1200 × 630).
+- Business details for Google are in a `<script type="application/ld+json">` block in each page head. Update prices there too when they change.
+- `sitemap.xml` and `robots.txt` help Google find all pages.
