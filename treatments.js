@@ -67,6 +67,7 @@ window.SITE = {
 
   /* DISTRICTS and KIEZE in "Is your Kiez on my map?" and in the request form.
      covered: true  -> "yes, I come here"; false -> "not my usual area, just ask".
+     A single Kiez can have its own covered: true (e.g. east Kreuzberg near Neukölln).
      colour: pink, blue, lavender, peach, sage, olive, teal or coral */
   districts: [
     { name: { en: "Neukölln", de: "Neukölln" }, covered: true,
@@ -88,27 +89,27 @@ window.SITE = {
       ] },
     { name: { en: "Kreuzberg", de: "Kreuzberg" }, covered: false,
       kieze: [
-        { name: "SO36", colour: "pink" },
-        { name: "Kotti", colour: "peach" },
-        { name: "Wrangelkiez", colour: "coral" },
-        { name: "Graefekiez", colour: "blue" },
-        { name: "Bergmannkiez", colour: "coral" },
-        { name: "Südstern", colour: "peach" },
-        { name: "Mittenwalder Kiez", colour: "teal" },
-        { name: "Am Urban", colour: "lavender" },
-        { name: "Wassertorkiez", colour: "sage" },
+        { name: "SO36", colour: "pink", covered: true },
+        { name: "Kotti", colour: "peach", covered: true },
+        { name: "Wrangelkiez", colour: "coral", covered: true },
+        { name: "Graefekiez", colour: "blue", covered: true },
+        { name: "Bergmannkiez", colour: "coral", covered: true },
+        { name: "Südstern", colour: "peach", covered: true },
+        { name: "Mittenwalder Kiez", colour: "teal", covered: true },
+        { name: "Am Urban", colour: "lavender", covered: true },
+        { name: "Wassertorkiez", colour: "sage", covered: true },
         { name: "Alte Jakobstraße", colour: "olive" },
-        { name: "Luisenstadt", colour: "peach" },
+        { name: "Luisenstadt", colour: "peach", covered: true },
         { name: "Großbeerenkiez", colour: "blue" },
         { name: "Mehringplatz", colour: "coral" },
         { name: "Südliche Friedrichstadt", colour: "blue" }
       ] },
     { name: { en: "Treptow", de: "Treptow" }, covered: false,
       kieze: [
-        { name: "Alt-Treptow", colour: "olive" },
-        { name: "Kungerkiez", colour: "lavender" },
+        { name: "Alt-Treptow", colour: "olive", covered: true },
+        { name: "Kungerkiez", colour: "lavender", covered: true },
         { name: "Malerviertel", colour: "coral" },
-        { name: "Plänterwald", colour: "peach" }
+        { name: "Plänterwald", colour: "peach", covered: true }
       ] },
     { name: { en: "Friedrichshain", de: "Friedrichshain" }, covered: false,
       kieze: [

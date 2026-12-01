@@ -157,12 +157,14 @@
       return '<optgroup label="' + esc(L(d.name)) + '">' + d.kieze.map(function (k) { return '<option>' + esc(k.name) + '</option>'; }).join("") + '</optgroup>';
     }).join("") + '<option value="other">' + T.otherKiez + '</option>';
   }
+  function isCovered(d, k) { return k.covered !== undefined ? !!k.covered : !!d.covered; }
+  function anyCovered(d) { return d.kieze.some(function (k) { return isCovered(d, k); }); }
   function showMsg(title, note) { if (!kmsg) return; $("strong", kmsg).textContent = title; $("span", kmsg).textContent = note; kmsg.hidden = false; }
   function renderKieze(di) {
     var d = districts[di];
     picker.innerHTML = d.kieze.map(function (k, i) {
       var c = COL[k.colour] || COL.lavender;
-      return '<button type="button" class="kiez" aria-pressed="false" data-k="' + i + '" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(k.name) + '</button>';
+      return '<button type="button" class="kiez" aria-pressed="false" data-k="' + i + '" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(k.name) + (isCovered(d, k) ? ' <span class="dot" aria-hidden="true"></span>' : '') + '</button>';
     }).join("") + '<button type="button" class="kiez kiez-other" aria-pressed="false" data-k="other">' + T.otherKiez + '</button>';
     $$(".kiez", picker).forEach(function (b) {
       b.addEventListener("click", function () {
@@ -171,7 +173,7 @@
         var other = b.getAttribute("data-k") === "other";
         var name = other ? "" : d.kieze[+b.getAttribute("data-k")].name;
         if (other) showMsg(T.kiezOther, T.kiezOtherNote);
-        else if (d.covered) showMsg(name + T.kiezYes, T.kiezYesNote);
+        else if (isCovered(d, d.kieze[+b.getAttribute("data-k")])) showMsg(name + T.kiezYes, T.kiezYesNote);
         else showMsg(name + T.kiezAsk, T.kiezAskNote);
         setWhere("home");
         if (kiezSel) kiezSel.value = other ? "other" : name;
@@ -180,7 +182,7 @@
   }
   if (dWrap && picker && districts.length) {
     dWrap.innerHTML = districts.map(function (d, i) {
-      return '<button type="button" class="district" role="tab" aria-selected="' + (i === 0) + '" data-d="' + i + '">' + esc(L(d.name)) + (d.covered ? ' <span class="dot" aria-hidden="true"></span>' : '') + '</button>';
+      return '<button type="button" class="district" role="tab" aria-selected="' + (i === 0) + '" data-d="' + i + '">' + esc(L(d.name)) + (anyCovered(d) ? ' <span class="dot" aria-hidden="true"></span>' : '') + '</button>';
     }).join("");
     $$(".district", dWrap).forEach(function (b) {
       b.addEventListener("click", function () {
