@@ -74,6 +74,8 @@ a.mode strong{text-decoration:underline;text-decoration-color:var(--accent);text
 .tags span{padding:8px 18px;border-radius:999px;font-size:15px;font-weight:500}
 .line .time{display:block;font-family:var(--mono);font-size:14px;color:var(--board-text);margin-bottom:4px}
 .on-request{font-family:var(--head);font-size:40px;line-height:1;margin:18px 0 8px;color:var(--accent)}
+#formats .cards .card{display:flex;flex-direction:column}
+#formats .cards .on-request{margin-top:auto;padding-top:22px;margin-bottom:0}
 .portrait{position:relative}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:240px 240px 20px 20px;filter:grayscale(1) contrast(1.05)}
 .portrait img.drawing{filter:none;object-fit:cover;background:#1F2238}
