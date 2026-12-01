@@ -38,11 +38,33 @@ window.SITE = {
     { en: "Legs & feet", de: "Bein- und Fußmassage" }
   ],
 
-  /* FREE TIMES on the departure board. One line per time:
-       { date: "2026-12-04", time: "18:30", where: "home" }   (where: "home" or "studio")
+  /* FREE TIMES on the departure board. One line per time, either a part of the day:
+       { date: "2026-12-07", slot: "morning" }      (slot: "morning", "afternoon" or "evening")
+     or an exact time:
+       { date: "2026-12-07", time: "18:30" }
+     Optional: where: "home" or "studio" (leave it out to show no place).
      Past times disappear by themselves. Leave the list empty [] to show
      "message me for a time" instead. */
   times: [
+    { date: "2026-12-07", slot: "morning" },
+    { date: "2026-12-07", slot: "afternoon" },
+    { date: "2026-12-08", slot: "afternoon" },
+    { date: "2026-12-08", slot: "evening" },
+    { date: "2026-12-09", slot: "afternoon" },
+    { date: "2026-12-10", slot: "morning" },
+    { date: "2026-12-10", slot: "afternoon" },
+    { date: "2026-12-11", slot: "morning" },
+    { date: "2026-12-14", slot: "afternoon" },
+    { date: "2026-12-15", slot: "morning" },
+    { date: "2026-12-15", slot: "evening" },
+    { date: "2026-12-16", slot: "afternoon" },
+    { date: "2026-12-17", slot: "afternoon" },
+    { date: "2026-12-18", slot: "afternoon" },
+    { date: "2026-12-21", slot: "afternoon" },
+    { date: "2026-12-22", slot: "afternoon" },
+    { date: "2026-12-23", slot: "afternoon" },
+    { date: "2026-12-24", slot: "afternoon" },
+    { date: "2026-12-25", slot: "afternoon" }
   ],
 
   /* KIEZE in "Is your Kiez on my map?" and in the request form.

@@ -14,7 +14,7 @@ A static website (plain HTML, CSS and a little JavaScript) for a massage practic
 ## Everyday edits
 
 - **Session lengths and prices, techniques:** edit `treatments.js` (`sessions`). Both languages read from it.
-- **Free times on the departure board:** in `treatments.js`, add lines to `times`, e.g. `{ date: "2026-12-04", time: "18:30", where: "home" }` (`where` is `home` or `studio`). Past times disappear by themselves; an empty list shows "Message me for a time".
+- **Free times on the board:** in `treatments.js`, add lines to `times`, e.g. `{ date: "2026-12-07", slot: "afternoon" }` (morning, afternoon or evening) or `{ date: "2026-12-07", time: "18:30" }`; optional `where: "home"` or `"studio"`. Past times disappear by themselves; an empty list shows "Message me for a time".
 - **Kieze in "Is your Kiez on my map?"** and in the request form: the `kieze` list in `treatments.js`.
 - **Text on the pages:** edit `index.html` (English) and `de/index.html` (German). Search for `[` to find every placeholder, such as `[NAME]`, `[DISTRICT]`, `[PRICE]` and `[PHOTO]`.
 - **Colours:** at the top of `assets/style.css` (`--accent` is the lavender).

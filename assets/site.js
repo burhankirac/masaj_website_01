@@ -11,7 +11,7 @@
       nextFree: "Next free: ", noTimes: "Message me for a time",
       kiezYes: " — yes, I come here.", kiezYesNote: "Same price, no travel fee. For now I need a massage table at your place.",
       kiezOther: "Somewhere else?", kiezOtherNote: "Tell me your Kiez in the request and I'll let you know.",
-      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez", exactTime: "Exactly "
+      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez", exactTime: "Exactly ", more: "Show {n} more times", fewer: "Show fewer"
     },
     de: {
       sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreiben Sie vorerst an hallo@slowspace-neukoelln.de.",
@@ -21,7 +21,7 @@
       nextFree: "Nächster freier Termin: ", noTimes: "Schreiben Sie mir für einen Termin",
       kiezYes: " – ja, hier komme ich hin.", kiezYesNote: "Gleicher Preis, keine Anfahrtskosten. Derzeit brauche ich eine Massageliege bei Ihnen.",
       kiezOther: "Woanders?", kiezOtherNote: "Nennen Sie Ihren Kiez in der Anfrage, dann sage ich Ihnen Bescheid.",
-      chooseKiez: "Ihr Kiez auswählen", otherKiez: "Anderer Kiez", exactTime: "Genau "
+      chooseKiez: "Ihr Kiez auswählen", otherKiez: "Anderer Kiez", exactTime: "Genau ", more: "{n} weitere Zeiten zeigen", fewer: "Weniger zeigen"
     }
   }[lang];
   var TZ = "Europe/Berlin";
@@ -94,37 +94,51 @@
 
   /* ---- Departure board ---- */
   var boardRows = $("[data-board]"), nextEl = $("[data-next]"), clockEl = $("[data-clock]");
-  var times = (SITE.times || []).slice().sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  var SLOT = { morning: { order: "09:00", until: "12:00" }, afternoon: { order: "13:00", until: "17:00" }, evening: { order: "18:00", until: "21:00" } };
+  var SLOTNAME = lang === "de" ? { morning: "Vormittags", afternoon: "Nachmittags", evening: "Abends" } : { morning: "Morning", afternoon: "Afternoon", evening: "Evening" };
+  function sortKey(t) { return t.date + " " + (t.slot ? SLOT[t.slot].order : t.time); }
+  function endKey(t) { return t.date + " " + (t.slot ? SLOT[t.slot].until : t.time); }
+  function timeLabel(t) { return t.slot ? SLOTNAME[t.slot] : t.time; }
+  var times = (SITE.times || []).filter(function (t) { return t.date && (t.time || SLOT[t.slot]); })
+    .sort(function (a, b) { return sortKey(a).localeCompare(sortKey(b)); });
+  var SHOW = 8, showAll = false;
   function dayLabel(date) {
     var d = new Date(date + "T12:00:00Z");
     return d.toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }).replace(".", "") + " " + date.slice(8, 10) + "." + date.slice(5, 7);
   }
+  function whereLabel(t) { return t.where === "studio" ? T.inStudio : t.where === "home" ? T.atHome : ""; }
   function renderBoard() {
     if (clockEl) clockEl.textContent = hm(Date.now());
     if (!boardRows) return;
     var now = berlinNow();
-    var open = times.filter(function (t) { return (t.date + " " + t.time) > now; });
-    if (nextEl) nextEl.textContent = open.length ? T.nextFree + dayLabel(open[0].date) + " · " + open[0].time : T.noTimes;
+    var open = times.filter(function (t) { return endKey(t) > now; });
+    if (nextEl) nextEl.textContent = open.length ? T.nextFree + dayLabel(open[0].date) + " · " + timeLabel(open[0]) : T.noTimes;
     var note = $(".board-note");
     if (note) {
       if (!note.dataset.noteEmpty) note.dataset.noteEmpty = note.textContent;
       note.textContent = open.length ? note.dataset.noteTimes : note.dataset.noteEmpty;
     }
-    boardRows.innerHTML = open.map(function (t, i) {
-      return '<a class="board-row" href="#request" data-i="' + i + '"><span class="when">' + esc(dayLabel(t.date)) + '</span><span>' + esc(t.time) +
-        '</span><span class="where">' + (t.where === "studio" ? T.inStudio : T.atHome) + '</span><span class="cta">' + T.request + '</span></a>';
-    }).join("");
+    var shown = showAll ? open : open.slice(0, SHOW);
+    boardRows.innerHTML = shown.map(function (t, i) {
+      return '<a class="board-row" href="#request" data-i="' + i + '"><span class="when">' + esc(dayLabel(t.date)) + '</span><span>' + esc(timeLabel(t)) +
+        '</span><span class="where">' + whereLabel(t) + '</span><span class="cta">' + T.request + '</span></a>';
+    }).join("") + (open.length > SHOW ? '<button type="button" class="board-more">' + (showAll ? T.fewer : T.more.replace("{n}", open.length - SHOW)) + '</button>' : "");
+    var more = $(".board-more", boardRows);
+    if (more) more.addEventListener("click", function () { showAll = !showAll; renderBoard(); });
     $$(".board-row", boardRows).forEach(function (row) {
       row.addEventListener("click", function () {
-        var t = open[+row.getAttribute("data-i")];
+        var t = shown[+row.getAttribute("data-i")];
         $$(".board-row", boardRows).forEach(function (r) { r.classList.remove("on"); $(".cta", r).textContent = T.request; });
         row.classList.add("on"); $(".cta", row).textContent = T.picked;
-        setWhere(t.where === "studio" ? "studio" : "home");
+        if (t.where) setWhere(t.where === "studio" ? "studio" : "home");
         if (dateIn) dateIn.value = t.date;
         if (timeSel) {
-          var opt = $('option[data-exact]', timeSel);
-          if (!opt) { opt = document.createElement("option"); opt.setAttribute("data-exact", ""); timeSel.insertBefore(opt, timeSel.firstChild); }
-          opt.value = t.time; opt.textContent = T.exactTime + t.time; timeSel.value = t.time;
+          var old = $('option[data-exact]', timeSel); if (old) old.remove();
+          if (t.slot) { timeSel.value = SLOTNAME[t.slot]; }
+          else {
+            var opt = document.createElement("option"); opt.setAttribute("data-exact", ""); timeSel.insertBefore(opt, timeSel.firstChild);
+            opt.value = t.time; opt.textContent = T.exactTime + t.time; timeSel.value = t.time;
+          }
         }
       });
     });

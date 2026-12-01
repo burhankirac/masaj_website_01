@@ -95,6 +95,7 @@ a.mode strong{text-decoration:underline;text-decoration-color:var(--accent);text
 .board-row .when{min-width:150px}
 .board-row .where{color:#C4B3DE}
 .board-row .cta{font-family:var(--body);font-size:13px;color:var(--board-note)}
+.board-more{display:block;margin:6px 0 10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--board-line);background:transparent;color:#C4B3DE;font:500 14px var(--body);cursor:pointer}
 .board-note{border-top:1px solid var(--board-line);padding-top:16px;font-family:var(--body);font-size:15px;color:var(--board-note)}
 
 /* ---------- U-Bahn line ---------- */
