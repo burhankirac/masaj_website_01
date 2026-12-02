@@ -16,16 +16,16 @@
       chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez / not sure", exactTime: "Exactly ", more: "Show {n} more times", fewer: "Show fewer"
     },
     de: {
-      sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreiben Sie vorerst an hallo@slowspace-neukoelln.de.",
-      failed: "Leider hat etwas nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an hallo@slowspace-neukoelln.de.",
+      sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreib vorerst an hallo@slowspace-neukoelln.de.",
+      failed: "Leider hat etwas nicht geklappt. Bitte versuch es erneut oder schreib an hallo@slowspace-neukoelln.de.",
       subject: "Neue Terminanfrage", studio: "Studio", home: "Hausbesuch",
-      atHome: "bei Ihnen", inStudio: "Studio", request: "anfragen →", picked: "ausgewählt ✓",
-      nextFree: "Nächster freier Termin: ", noTimes: "Schreiben Sie mir für einen Termin",
-      kiezYes: " – ja, hier komme ich hin.", kiezYesNote: "Gleicher Preis, keine Anfahrtskosten. Derzeit brauche ich eine Massageliege bei Ihnen.",
-      kiezAsk: " – nicht mein übliches Gebiet, aber fragen Sie gern.", kiezAskNote: "Schicken Sie mir eine Anfrage, dann sage ich Ihnen, ob ich kommen kann.",
-      kiezOther: "Nicht sicher, wo Sie sind?", kiezOtherNote: "Kein Problem: Schicken Sie einfach Ihre Anfrage mit Adresse, dann sage ich Ihnen Bescheid.",
+      atHome: "bei dir", inStudio: "Studio", request: "anfragen →", picked: "ausgewählt ✓",
+      nextFree: "Nächster freier Termin: ", noTimes: "Schreib mir für einen Termin",
+      kiezYes: " – ja, hier komme ich hin.", kiezYesNote: "Gleicher Preis, keine Anfahrtskosten. Derzeit brauche ich eine Massageliege bei dir.",
+      kiezAsk: " – nicht mein übliches Gebiet, aber frag gern.", kiezAskNote: "Schick mir eine Anfrage, dann sage ich dir, ob ich kommen kann.",
+      kiezOther: "Nicht sicher, wo du bist?", kiezOtherNote: "Kein Problem: Schick einfach deine Anfrage mit Adresse, dann sage ich dir Bescheid.",
       dontKnow: "Ich kenne meinen Kiez nicht",
-      chooseKiez: "Ihr Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", more: "{n} weitere Zeiten zeigen", fewer: "Weniger zeigen"
+      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", more: "{n} weitere Zeiten zeigen", fewer: "Weniger zeigen"
     }
   }[lang];
   var TZ = "Europe/Berlin";
