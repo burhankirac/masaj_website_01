@@ -44,24 +44,14 @@ window.SITE = {
      Past times disappear by themselves. Leave the list empty [] to show
      "message me for a time" instead. */
   times: [
-    { date: "2026-12-07", slot: "morning" },
     { date: "2026-12-07", slot: "afternoon" },
     { date: "2026-12-08", slot: "afternoon" },
-    { date: "2026-12-08", slot: "evening" },
     { date: "2026-12-09", slot: "afternoon" },
     { date: "2026-12-10", slot: "morning" },
     { date: "2026-12-10", slot: "afternoon" },
-    { date: "2026-12-11", slot: "morning" },
-    { date: "2026-12-14", slot: "afternoon" },
-    { date: "2026-12-15", slot: "morning" },
-    { date: "2026-12-15", slot: "evening" },
     { date: "2026-12-16", slot: "afternoon" },
     { date: "2026-12-17", slot: "afternoon" },
-    { date: "2026-12-18", slot: "afternoon" },
-    { date: "2026-12-21", slot: "afternoon" },
-    { date: "2026-12-22", slot: "afternoon" },
     { date: "2026-12-23", slot: "afternoon" },
-    { date: "2026-12-24", slot: "afternoon" },
     { date: "2026-12-25", slot: "afternoon" }
   ],
 
