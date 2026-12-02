@@ -9,11 +9,7 @@
       subject: "New session request", studio: "Studio", home: "At the client's place",
       atHome: "at your place", inStudio: "studio", request: "request →", picked: "selected ✓",
       nextFree: "Next free: ", noTimes: "Message me for a time",
-      kiezYes: " — yes, I come here.", kiezYesNote: "Same price, no travel fee. For now I need a massage table at your place.",
-      kiezAsk: " — not my usual area, but just ask.", kiezAskNote: "Send me a request and I'll let you know if I can come.",
-      kiezOther: "Not sure where you are?", kiezOtherNote: "No problem: just send your request with your address and I'll let you know.",
-      dontKnow: "I don't know my Kiez",
-      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez / not sure", exactTime: "Exactly ", more: "Show {n} more times", fewer: "Show fewer"
+      exactTime: "Exactly ", more: "Show {n} more times", fewer: "Show fewer"
     },
     de: {
       sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreib vorerst an hallo@slowspace-neukoelln.de.",
@@ -21,11 +17,7 @@
       subject: "Neue Terminanfrage", studio: "Studio", home: "Hausbesuch",
       atHome: "bei dir", inStudio: "Studio", request: "anfragen →", picked: "ausgewählt ✓",
       nextFree: "Nächster freier Termin: ", noTimes: "Schreib mir für einen Termin",
-      kiezYes: " – ja, hier komme ich hin.", kiezYesNote: "Gleicher Preis, keine Anfahrtskosten. Derzeit brauche ich eine Massageliege bei dir.",
-      kiezAsk: " – nicht mein übliches Gebiet, aber frag gern.", kiezAskNote: "Schick mir eine Anfrage, dann sage ich dir, ob ich kommen kann.",
-      kiezOther: "Nicht sicher, wo du bist?", kiezOtherNote: "Kein Problem: Schick einfach deine Anfrage mit Adresse, dann sage ich dir Bescheid.",
-      dontKnow: "Ich kenne meinen Kiez nicht",
-      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", more: "{n} weitere Zeiten zeigen", fewer: "Weniger zeigen"
+      exactTime: "Genau ", more: "{n} weitere Zeiten zeigen", fewer: "Weniger zeigen"
     }
   }[lang];
   var TZ = "Europe/Berlin";
@@ -93,9 +85,9 @@
     el.innerHTML = (SITE.techniques || []).map(function (t) { return "<li>" + esc(t[lang] || t.en) + "</li>"; }).join("");
   });
 
-  /* ---- Request form elements (used by the board and the Kiez picker) ---- */
+  /* ---- Request form elements (used by the board) ---- */
   var form = $("#request-form");
-  var kiezSel = $("#f-kiez"), dateIn = $("#f-date"), timeSel = $("#f-time");
+  var dateIn = $("#f-date"), timeSel = $("#f-time");
   function setWhere(v) {
     if (!form) return;
     var r = $('input[name=where][value="' + v + '"]', form);
@@ -156,53 +148,6 @@
   renderBoard();
   setInterval(function () { if (clockEl) clockEl.textContent = hm(Date.now()); }, 30000);
 
-  /* ---- Districts and Kiez picker ---- */
-  var COL = { pink: ["#F6D3DF", "#6E1F42"], blue: ["#D3E6F3", "#16466B"], lavender: ["#E3DBEF", "#3A2C60"], peach: ["#F9DCC0", "#6B3A0E"], sage: ["#DCE6D0", "#2F4428"], olive: ["#E8E1C6", "#4A3F16"], teal: ["#D2E4E2", "#1E4744"], coral: ["#F6D1CA", "#7A2A20"] };
-  var districts = SITE.districts || [];
-  var dWrap = $("[data-districts]"), picker = $("[data-kieze]"), kmsg = $("[data-kiez-msg]");
-  if (kiezSel) {
-    kiezSel.innerHTML = '<option value="">' + T.chooseKiez + '</option>' + districts.map(function (d) {
-      return '<optgroup label="' + esc(L(d.name)) + '">' + d.kieze.map(function (k) { return '<option>' + esc(k.name) + '</option>'; }).join("") + '</optgroup>';
-    }).join("") + '<option value="other">' + T.otherKiez + '</option>';
-  }
-  function isCovered(d, k) { return k.covered !== undefined ? !!k.covered : !!d.covered; }
-  function anyCovered(d) { return d.kieze.some(function (k) { return isCovered(d, k); }); }
-  function showMsg(title, note) { if (!kmsg) return; $("strong", kmsg).textContent = title; $("span", kmsg).textContent = note; kmsg.hidden = false; }
-  function renderKieze(di) {
-    var d = districts[di];
-    picker.innerHTML = d.kieze.map(function (k, i) {
-      var c = COL[k.colour] || COL.lavender;
-      return '<button type="button" class="kiez" aria-pressed="false" data-k="' + i + '" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(k.name) + (isCovered(d, k) ? ' <span class="dot" aria-hidden="true"></span>' : '') + '</button>';
-    }).join("") + '<button type="button" class="kiez kiez-other" aria-pressed="false" data-k="other">' + T.dontKnow + '</button>';
-    $$(".kiez", picker).forEach(function (b) {
-      b.addEventListener("click", function () {
-        $$(".kiez", picker).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-        b.setAttribute("aria-pressed", "true");
-        var other = b.getAttribute("data-k") === "other";
-        var name = other ? "" : d.kieze[+b.getAttribute("data-k")].name;
-        if (other) showMsg(T.kiezOther, T.kiezOtherNote);
-        else if (isCovered(d, d.kieze[+b.getAttribute("data-k")])) showMsg(name + T.kiezYes, T.kiezYesNote);
-        else showMsg(name + T.kiezAsk, T.kiezAskNote);
-        setWhere("home");
-        if (kiezSel) kiezSel.value = other ? "other" : name;
-      });
-    });
-  }
-  if (dWrap && picker && districts.length) {
-    dWrap.innerHTML = districts.map(function (d, i) {
-      return '<button type="button" class="district" role="tab" aria-selected="' + (i === 0) + '" data-d="' + i + '">' + esc(L(d.name)) + (anyCovered(d) ? ' <span class="dot" aria-hidden="true"></span>' : '') + '</button>';
-    }).join("");
-    $$(".district", dWrap).forEach(function (b) {
-      b.addEventListener("click", function () {
-        $$(".district", dWrap).forEach(function (x) { x.setAttribute("aria-selected", "false"); });
-        b.setAttribute("aria-selected", "true");
-        if (kmsg) kmsg.hidden = true;
-        renderKieze(+b.getAttribute("data-d"));
-      });
-    });
-    renderKieze(0);
-  }
-
   /* ---- Request form ---- */
   if (form) {
     var params = new URLSearchParams(window.location.search);
@@ -228,7 +173,6 @@
       var fd = new FormData(form);
       if (fd.get("botcheck")) return;
       var home = fd.get("where") === "home";
-      var kz = fd.get("kiez") === "other" ? T.otherKiez : (fd.get("kiez") || "–");
       var payload = {
         access_key: SITE.formAccessKey,
         subject: T.subject + " · " + fd.get("date"),
@@ -237,7 +181,6 @@
         "Name": fd.get("name"), "Email": fd.get("email"), "Phone": fd.get("phone") || "–",
         "Session": sessSel ? sessSel.options[sessSel.selectedIndex].text : "–",
         "Where": home ? T.home : T.studio,
-        "Kiez": home ? kz : "–",
         "Address": home ? fd.get("address") : "–",
         "Massage table": home ? (fd.get("has_table") ? "yes" : "no") : "–",
         "Preferred date": fd.get("date"), "Preferred time": fd.get("time"),

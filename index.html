@@ -24,7 +24,7 @@
   <link rel="icon" href="assets/favicon.svg?v=202612020850" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png?v=202612020850" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=202612020850">
-  <link rel="stylesheet" href="assets/style.css?v=202612020840">
+  <link rel="stylesheet" href="assets/style.css?v=202612021330">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -120,7 +120,7 @@
         <span class="eyebrow">How it works</span>
         <div class="section-head"><h2>Five stops to slow</h2></div>
         <ol class="line">
-          <li><span class="stop" aria-hidden="true"></span><strong>Request</strong><span class="d">Pick a time and your Kiez, or send your wish.</span></li>
+          <li><span class="stop" aria-hidden="true"></span><strong>Request</strong><span class="d">Pick a time, or send your wish.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Video hello</strong><span class="d">A short call to say hello before your first visit.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Confirm</strong><span class="d">Booked once you've replied to my message.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Slow down</strong><span class="d">50 or 80 minutes, at your place or in the studio.</span></li>
@@ -152,10 +152,11 @@
     <section class="section" id="where">
       <div class="wrap">
         <span class="eyebrow">Where I come</span>
-        <div class="section-head"><h2>Is your Kiez on my map?</h2><p>Pick a district, then tap your Kiez. A green dot <span class="dot" aria-hidden="true"></span> means I come there: Neukölln and up to about 30 minutes around it: Kreuzberg, Treptow, Friedrichshain and parts of Schöneberg, Mitte and Prenzlauer Berg. Elsewhere, just ask.</p></div>
-        <div class="districts" role="tablist" aria-label="Districts" data-districts></div>
-        <div class="kieze" data-kieze></div>
-        <div class="kiez-msg" data-kiez-msg hidden><div><strong></strong><span></span></div><a class="btn" href="#request">Continue to request</a></div>
+        <div class="section-head"><h2>Neukölln and about 30 minutes around it</h2><p>Elsewhere in Berlin? Just send your request with your address and I'll let you know if I can come.</p></div>
+        <div class="area">
+          <div class="area-row"><span class="area-label"><span class="dot" aria-hidden="true"></span>I come here</span><ul class="area-list"><li>Neukölln</li><li>Kreuzberg</li><li>Treptow</li><li>Friedrichshain</li></ul></div>
+          <div class="area-row"><span class="area-label"><span class="dot dot-part" aria-hidden="true"></span>Parts of</span><ul class="area-list area-part"><li>Schöneberg</li><li>Mitte</li><li>Prenzlauer Berg</li></ul></div>
+        </div>
         <div class="where-grid" style="margin-top:40px;margin-bottom:0">
           <div class="card"><span class="eyebrow">Mobile</span><h3>I come to you</h3><p>At your home, hotel or office in Neukölln and nearby, up to about 30 minutes away. For now I can only come if you have a massage table at your place. I bring fresh sheets for your table, oils and calm music.</p></div>
           <div class="card"><span class="eyebrow">Studio</span><h3>Or come to the studio</h3><p>A calm, fully equipped massage room in Neukölln. You get the exact address with my confirmation. More rooms in Neukölln are on the way.</p></div>
@@ -246,8 +247,7 @@
               </div>
             </fieldset>
 
-            <div class="grid-2" data-home-only>
-              <div class="field"><label for="f-kiez">Your Kiez</label><select id="f-kiez" name="kiez"></select></div>
+            <div data-home-only>
               <div class="field"><label for="f-address">Address in Berlin <span class="req" aria-hidden="true">*</span></label><input id="f-address" name="address" type="text" autocomplete="street-address" placeholder="Street, number, postcode"></div>
             </div>
             <label class="consent" data-home-only><input type="checkbox" name="has_table"><span>I have a massage table at my place. <span class="opt">(optional)</span></span></label>
@@ -312,7 +312,7 @@
 
   <div class="mbar"><a class="btn" href="#request">Request a session</a><a class="btn btn-ghost msg" href="#contact" aria-label="Message me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a></div>
 
-  <script src="treatments.js?v=202612020840"></script>
-  <script src="assets/site.js?v=202612020840"></script>
+  <script src="treatments.js?v=202612021330"></script>
+  <script src="assets/site.js?v=202612021330"></script>
 </body>
 </html>

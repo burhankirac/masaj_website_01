@@ -24,7 +24,7 @@
   <link rel="icon" href="../assets/favicon.svg?v=202612020850" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png?v=202612020850" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=202612020850">
-  <link rel="stylesheet" href="../assets/style.css?v=202612020840">
+  <link rel="stylesheet" href="../assets/style.css?v=202612021330">
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -120,7 +120,7 @@
         <span class="eyebrow">Ablauf</span>
         <div class="section-head"><h2>Fünf Haltestellen bis zur Ruhe</h2></div>
         <ol class="line">
-          <li><span class="stop" aria-hidden="true"></span><strong>Anfrage</strong><span class="d">Zeit und Kiez wählen oder deinen Wunsch schicken.</span></li>
+          <li><span class="stop" aria-hidden="true"></span><strong>Anfrage</strong><span class="d">Zeit wählen oder deinen Wunsch schicken.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Video-Hallo</strong><span class="d">Ein kurzer Anruf zum Kennenlernen vor dem ersten Besuch.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Bestätigung</strong><span class="d">Gebucht, sobald du auf meine Nachricht geantwortet hast.</span></li>
           <li><span class="stop" aria-hidden="true"></span><strong>Langsam werden</strong><span class="d">50 oder 80 Minuten, bei dir oder im Studio.</span></li>
@@ -152,10 +152,11 @@
     <section class="section" id="where">
       <div class="wrap">
         <span class="eyebrow">Wo ich hinkomme</span>
-        <div class="section-head"><h2>Ist dein Kiez auf meiner Karte?</h2><p>Wähl einen Bezirk und tippe auf deinen Kiez. Ein grüner Punkt <span class="dot" aria-hidden="true"></span> heißt: Da komme ich hin, nach Neukölln und bis etwa 30 Minuten drumherum: Kreuzberg, Treptow, Friedrichshain sowie Teile von Schöneberg, Mitte und Prenzlauer Berg. Woanders frag einfach.</p></div>
-        <div class="districts" role="tablist" aria-label="Bezirke" data-districts></div>
-        <div class="kieze" data-kieze></div>
-        <div class="kiez-msg" data-kiez-msg hidden><div><strong></strong><span></span></div><a class="btn" href="#request">Weiter zur Anfrage</a></div>
+        <div class="section-head"><h2>Neukölln und etwa 30 Minuten drumherum</h2><p>Woanders in Berlin? Schick einfach deine Anfrage mit Adresse, dann sage ich dir, ob ich kommen kann.</p></div>
+        <div class="area">
+          <div class="area-row"><span class="area-label"><span class="dot" aria-hidden="true"></span>Hier komme ich hin</span><ul class="area-list"><li>Neukölln</li><li>Kreuzberg</li><li>Treptow</li><li>Friedrichshain</li></ul></div>
+          <div class="area-row"><span class="area-label"><span class="dot dot-part" aria-hidden="true"></span>Teilweise</span><ul class="area-list area-part"><li>Schöneberg</li><li>Mitte</li><li>Prenzlauer Berg</li></ul></div>
+        </div>
         <div class="where-grid" style="margin-top:40px;margin-bottom:0">
           <div class="card"><span class="eyebrow">Mobil</span><h3>Ich komme zu dir</h3><p>Zu Hause, im Hotel oder im Büro in Neukölln und Umgebung, bis etwa 30 Minuten entfernt. Derzeit kann ich nur kommen, wenn du eine Massageliege hast. Frische Laken für deine Liege, Öle und ruhige Musik bringe ich mit.</p></div>
           <div class="card"><span class="eyebrow">Studio</span><h3>Oder komm ins Studio</h3><p>Ein ruhiger, voll ausgestatteter Massageraum in Neukölln. Die genaue Adresse bekommst du mit meiner Bestätigung. Weitere Räume in Neukölln kommen bald dazu.</p></div>
@@ -246,8 +247,7 @@
               </div>
             </fieldset>
 
-            <div class="grid-2" data-home-only>
-              <div class="field"><label for="f-kiez">Dein Kiez</label><select id="f-kiez" name="kiez"></select></div>
+            <div data-home-only>
               <div class="field"><label for="f-address">Adresse in Berlin <span class="req" aria-hidden="true">*</span></label><input id="f-address" name="address" type="text" autocomplete="street-address" placeholder="Straße, Hausnummer, PLZ"></div>
             </div>
             <label class="consent" data-home-only><input type="checkbox" name="has_table"><span>Bei mir ist eine Massageliege vorhanden. <span class="opt">(optional)</span></span></label>
@@ -312,7 +312,7 @@
 
   <div class="mbar"><a class="btn" href="#request">Termin anfragen</a><a class="btn btn-ghost msg" href="#contact" aria-label="Nachricht schreiben"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a></div>
 
-  <script src="../treatments.js?v=202612020840"></script>
-  <script src="../assets/site.js?v=202612020840"></script>
+  <script src="../treatments.js?v=202612021330"></script>
+  <script src="../assets/site.js?v=202612021330"></script>
 </body>
 </html>
