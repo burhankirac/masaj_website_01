@@ -152,6 +152,8 @@ a.mode strong{text-decoration:underline;text-decoration-color:var(--accent);text
 /* ---------- About ---------- */
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:64px}
 .about p{margin-top:14px}
+.about-portrait{margin-top:36px;max-width:420px}
+.about-portrait img{height:auto}
 .about .lead{font-family:var(--head);font-size:32px;line-height:1.2;margin-top:0}
 .intouch{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
 .intouch h3{font-family:var(--body);font-size:17px;font-weight:500;line-height:1.4;margin:0}
