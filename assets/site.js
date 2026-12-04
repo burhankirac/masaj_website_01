@@ -13,7 +13,7 @@
       kiezAsk: " — not my usual area, but just ask.", kiezAskNote: "Send me a request and I'll let you know if I can come.",
       kiezOther: "Not sure where you are?", kiezOtherNote: "No problem: just send your request with your address and I'll let you know.",
       dontKnow: "I don't know my Kiez",
-      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez / not sure", exactTime: "Exactly ", more: "Show {n} more times", fewer: "Show fewer"
+      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez / not sure", exactTime: "Exactly ", more: "Show {n} more times", moreOne: "Show 1 more time", fewer: "Show fewer"
     },
     de: {
       sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreib vorerst an hallo@slowspace-neukoelln.de.",
@@ -25,7 +25,7 @@
       kiezAsk: " – nicht mein übliches Gebiet, aber frag gern.", kiezAskNote: "Schick mir eine Anfrage, dann sage ich dir, ob ich kommen kann.",
       kiezOther: "Nicht sicher, wo du bist?", kiezOtherNote: "Kein Problem: Schick einfach deine Anfrage mit Adresse, dann sage ich dir Bescheid.",
       dontKnow: "Ich kenne meinen Kiez nicht",
-      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", more: "{n} weitere Zeiten zeigen", fewer: "Weniger zeigen"
+      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", more: "{n} weitere Termine anzeigen", moreOne: "1 weiteren Termin anzeigen", fewer: "Weniger zeigen"
     }
   }[lang];
   var TZ = "Europe/Berlin";
@@ -114,7 +114,7 @@
   var SHOW = 8, showAll = false;
   function dayLabel(date) {
     var d = new Date(date + "T12:00:00Z");
-    return d.toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }).replace(".", "") + " " + date.slice(8, 10) + "." + date.slice(5, 7);
+    return d.toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }).replace(".", "") + (lang === "de" ? ". " : " ") + date.slice(8, 10) + "." + date.slice(5, 7) + (lang === "de" ? "." : "");
   }
   function whereLabel(t) { return t.where === "studio" ? T.inStudio : t.where === "home" ? T.atHome : ""; }
   function renderBoard() {
@@ -132,7 +132,7 @@
     boardRows.innerHTML = shown.map(function (t, i) {
       return '<a class="board-row" href="#request" data-i="' + i + '"><span class="when">' + esc(dayLabel(t.date)) + '</span><span>' + esc(timeLabel(t)) +
         '</span><span class="where">' + whereLabel(t) + '</span><span class="cta">' + T.request + '</span></a>';
-    }).join("") + (open.length > SHOW ? '<button type="button" class="board-more">' + (showAll ? T.fewer : T.more.replace("{n}", open.length - SHOW)) + '</button>' : "");
+    }).join("") + (open.length > SHOW ? '<button type="button" class="board-more">' + (showAll ? T.fewer : (open.length - SHOW === 1 ? T.moreOne : T.more.replace("{n}", open.length - SHOW))) + '</button>' : "");
     var more = $(".board-more", boardRows);
     if (more) more.addEventListener("click", function () { showAll = !showAll; renderBoard(); });
     $$(".board-row", boardRows).forEach(function (row) {

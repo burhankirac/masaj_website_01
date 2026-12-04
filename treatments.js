@@ -13,23 +13,23 @@ window.SITE = {
   formAccessKey: "dd3d4268-493a-449b-84b3-a080291a1803",
 
   massage: {
-    name: { en: "The Slow Space Massage", de: "Die Slow Space Massage" },
+    name: { en: "The Slow Space Massage", de: "Die Slow-Space-Massage" },
   },
 
   /* SESSIONS: the lengths and prices shown on the page and in the request form.
      priceNote is optional (leave it out for no note). */
   sessions: [
-    { id: "60", duration: { en: "60-minute session · 50 min massage", de: "60-Minuten-Termin · 50 Min Massage" },
-      price: "50 €", priceNote: { en: "Get-to-know price until 28 February 2027, then 65 €", de: "Kennenlernpreis bis 28. Februar 2027, danach 65 €" } },
-    { id: "90", duration: { en: "90-minute session · 80 min massage", de: "90-Minuten-Termin · 80 Min Massage" },
-      price: "80 €", priceNote: { en: "Get-to-know price until 28 February 2027, then 95 €", de: "Kennenlernpreis bis 28. Februar 2027, danach 95 €" } }
+    { id: "60", duration: { en: "60-minute session · 50-minute massage", de: "60-Minuten-Termin · 50-Minuten-Massage" },
+      price: "50 €", priceNote: { en: "Introductory price until 28 February 2027, then 65 €", de: "Kennenlernpreis bis 28. Februar 2027, danach 65 €" } },
+    { id: "90", duration: { en: "90-minute session · 80-minute massage", de: "90-Minuten-Termin · 80-Minuten-Massage" },
+      price: "80 €", priceNote: { en: "Introductory price until 28 February 2027, then 95 €", de: "Kennenlernpreis bis 28. Februar 2027, danach 95 €" } }
   ],
 
   techniques: [
     { en: "Classic massage", de: "Klassische Massage" },
     { en: "Deep tissue", de: "Tiefenmassage" },
     { en: "Face massage", de: "Gesichtsmassage" },
-    { en: "Back, neck & shoulders", de: "Rücken-Nacken-Schulter" },
+    { en: "Back, neck & shoulders", de: "Massage für Rücken, Nacken und Schultern" },
     { en: "Legs & feet", de: "Bein- und Fußmassage" },
     { en: "Foot massage", de: "Fußmassage" },
     { en: "Thai massage", de: "Thaimassage" },
