@@ -17,12 +17,16 @@ window.SITE = {
   },
 
   /* SESSIONS: the lengths and prices shown on the page and in the request form.
-     priceNote is optional (leave it out for no note). */
+     priceNote is optional (leave it out for no note).
+     laterPrice + priceUntil (optional): for sessions after priceUntil the
+     request form shows laterPrice. The appointment date decides the price. */
   sessions: [
     { id: "60", duration: { en: "60-minute session · 50-minute massage", de: "60-Minuten-Termin · 50-Minuten-Massage" },
-      price: "50 €", priceNote: { en: "Introductory price until 28 February 2027, then 65 €", de: "Kennenlernpreis bis 28. Februar 2027, danach 65 €" } },
+      price: "50 €", laterPrice: "65 €", priceUntil: "2027-02-28",
+      priceNote: { en: "Introductory price for sessions until 28 February 2027, then 65 €", de: "Kennenlernpreis für Termine bis 28. Februar 2027, danach 65 €" } },
     { id: "90", duration: { en: "90-minute session · 80-minute massage", de: "90-Minuten-Termin · 80-Minuten-Massage" },
-      price: "80 €", priceNote: { en: "Introductory price until 28 February 2027, then 95 €", de: "Kennenlernpreis bis 28. Februar 2027, danach 95 €" } }
+      price: "80 €", laterPrice: "95 €", priceUntil: "2027-02-28",
+      priceNote: { en: "Introductory price for sessions until 28 February 2027, then 95 €", de: "Kennenlernpreis für Termine bis 28. Februar 2027, danach 95 €" } }
   ],
 
   techniques: [
@@ -31,7 +35,7 @@ window.SITE = {
     { en: "Face massage", de: "Gesichtsmassage" },
     { en: "Back, neck & shoulders", de: "Massage für Rücken, Nacken und Schultern" },
     { en: "Legs & feet", de: "Bein- und Fußmassage" },
-    { en: "Foot massage", de: "Fußmassage" },
+    { en: "Foot reflexology", de: "Fußreflexzonenmassage" },
     { en: "Thai massage", de: "Thaimassage" },
     { en: "Hawaiian Lomi Lomi", de: "Hawaiianische Lomi-Lomi-Massage" }
   ],
@@ -41,7 +45,8 @@ window.SITE = {
      or an exact time:
        { date: "2026-12-07", time: "18:30" }
      Optional: where: "home" or "studio" (leave it out to show no place).
-     Past times disappear by themselves. Leave the list empty [] to show
+     Times disappear by themselves at 20:00 the evening before
+     (so there is time to reply and confirm). Leave the list empty [] to show
      "message me for a time" instead. */
   times: [
     { date: "2026-12-07", slot: "afternoon" },

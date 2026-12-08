@@ -85,7 +85,15 @@
   });
   var sessSel = $("#f-session");
   if (sessSel) {
-    sessSel.innerHTML = sessions.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(L(x.duration)) + ' · ' + esc(x.price) + '</option>'; }).join("");
+    var priceFor = function (x, date) { return x.laterPrice && x.priceUntil && date && date > x.priceUntil ? x.laterPrice : x.price; };
+    var fillSessions = function () {
+      var date = ($("#f-date") || {}).value, keep = sessSel.value;
+      sessSel.innerHTML = sessions.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(L(x.duration)) + ' · ' + esc(priceFor(x, date)) + '</option>'; }).join("");
+      if (keep) sessSel.value = keep;
+    };
+    fillSessions();
+    var dIn = $("#f-date");
+    if (dIn) { dIn.addEventListener("change", fillSessions); dIn.addEventListener("input", fillSessions); }
     var sp = new URLSearchParams(window.location.search).get("session");
     if (sp && $('option[value="' + sp + '"]', sessSel)) sessSel.value = sp;
   }
@@ -107,7 +115,8 @@
   var SLOT = { morning: { order: "09:00", until: "12:00" }, afternoon: { order: "13:00", until: "17:00" }, evening: { order: "18:00", until: "21:00" } };
   var SLOTNAME = lang === "de" ? { morning: "Vormittags", afternoon: "Nachmittags", evening: "Abends" } : { morning: "Morning", afternoon: "Afternoon", evening: "Evening" };
   function sortKey(t) { return t.date + " " + (t.slot ? SLOT[t.slot].order : t.time); }
-  function endKey(t) { return t.date + " " + (t.slot ? SLOT[t.slot].until : t.time); }
+  /* a time is shown until 20:00 the evening before, so there's time to reply and confirm */
+  function endKey(t) { var d = new Date(t.date + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10) + " 20:00"; }
   function timeLabel(t) { return t.slot ? SLOTNAME[t.slot] : t.time; }
   var times = (SITE.times || []).filter(function (t) { return t.date && (t.time || SLOT[t.slot]); })
     .sort(function (a, b) { return sortKey(a).localeCompare(sortKey(b)); });
@@ -141,7 +150,7 @@
         $$(".board-row", boardRows).forEach(function (r) { r.classList.remove("on"); $(".cta", r).textContent = T.request; });
         row.classList.add("on"); $(".cta", row).textContent = T.picked;
         if (t.where) setWhere(t.where === "studio" ? "studio" : "home");
-        if (dateIn) dateIn.value = t.date;
+        if (dateIn) { dateIn.value = t.date; dateIn.dispatchEvent(new Event("change")); }
         if (timeSel) {
           var old = $('option[data-exact]', timeSel); if (old) old.remove();
           if (t.slot) { timeSel.value = SLOTNAME[t.slot]; }
@@ -216,6 +225,7 @@
       if (msg && msg.dataset.phHome) msg.placeholder = home ? msg.dataset.phHome : msg.dataset.phStudio;
       $$("[data-home-only]", form).forEach(function (el) { el.hidden = !home; });
       var addr = $("input[name=address]", form); if (addr) addr.required = home;
+      var tbl = $("input[name=has_table]", form); if (tbl) tbl.required = home;
     }
     $$("input[name=where]", form).forEach(function (r) { r.addEventListener("change", syncWhere); });
     syncWhere();
