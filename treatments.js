@@ -23,10 +23,10 @@ window.SITE = {
   sessions: [
     { id: "60", duration: { en: "60-minute session · 50-minute massage", de: "60-Minuten-Termin · 50-Minuten-Massage" },
       price: "50 €", laterPrice: "65 €", priceUntil: "2027-02-28",
-      priceNote: { en: "Introductory price for sessions until 28 February 2027, then 65 €", de: "Kennenlernpreis für Termine bis 28. Februar 2027, danach 65 €" } },
+      priceNote: { en: "Introductory price for sessions until 28 February 2027, then 65 €", de: "Kennenlernpreis für Termine bis einschließlich 28. Februar 2027, danach 65 €" } },
     { id: "90", duration: { en: "90-minute session · 80-minute massage", de: "90-Minuten-Termin · 80-Minuten-Massage" },
       price: "80 €", laterPrice: "95 €", priceUntil: "2027-02-28",
-      priceNote: { en: "Introductory price for sessions until 28 February 2027, then 95 €", de: "Kennenlernpreis für Termine bis 28. Februar 2027, danach 95 €" } }
+      priceNote: { en: "Introductory price for sessions until 28 February 2027, then 95 €", de: "Kennenlernpreis für Termine bis einschließlich 28. Februar 2027, danach 95 €" } }
   ],
 
   techniques: [
