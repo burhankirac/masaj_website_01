@@ -109,6 +109,8 @@
     var r = $('input[name=where][value="' + v + '"]', form);
     if (r) { r.checked = true; r.dispatchEvent(new Event("change")); }
   }
+  /* hero links like <a data-where="studio"> also pick the place in the form */
+  $$("[data-where]").forEach(function (a) { a.addEventListener("click", function () { setWhere(a.getAttribute("data-where")); }); });
 
   /* ---- Departure board ---- */
   var boardRows = $("[data-board]"), nextEl = $("[data-next]"), clockEl = $("[data-clock]");
