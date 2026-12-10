@@ -70,7 +70,9 @@
       sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= window.innerHeight * 0.35) current = sec; });
       if (!current) return;
       e.preventDefault();
-      window.location.href = a.getAttribute("href").split("#")[0] + "#" + current.id;
+      /* remember the section; the other page jumps there at once instead of scrolling down from the top */
+      try { sessionStorage.setItem("langJump", current.id); } catch (err) {}
+      window.location.href = a.getAttribute("href").split("#")[0];
     });
   });
 
@@ -319,4 +321,23 @@
   }
 
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+
+  /* ---- Arriving from the language switch: jump straight to the same section ---- */
+  var jumpId = null;
+  try { jumpId = sessionStorage.getItem("langJump"); sessionStorage.removeItem("langJump"); } catch (err) {}
+  var jumpEl = jumpId && document.getElementById(jumpId);
+  if (jumpEl) {
+    var root = document.documentElement;
+    var jump = function () {
+      root.style.scrollBehavior = "auto";
+      var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      window.scrollTo(0, jumpEl.getBoundingClientRect().top + window.scrollY - pad);
+      root.style.scrollBehavior = "";
+    };
+    jump();
+    history.replaceState(null, "", window.location.pathname + window.location.search + "#" + jumpId);
+    /* fonts and images can shift the page a little while loading; jump again once they're in */
+    window.addEventListener("load", jump, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump);
+  }
 })();
