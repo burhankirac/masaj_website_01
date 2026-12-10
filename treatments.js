@@ -49,15 +49,17 @@ window.SITE = {
      (so there is time to reply and confirm). Leave the list empty [] to show
      "message me for a time" instead. */
   times: [
-    { date: "2026-12-07", slot: "afternoon" },
-    { date: "2026-12-08", slot: "afternoon" },
-    { date: "2026-12-09", slot: "afternoon" },
-    { date: "2026-12-10", slot: "morning" },
-    { date: "2026-12-10", slot: "afternoon" },
     { date: "2026-12-16", slot: "afternoon" },
     { date: "2026-12-17", slot: "afternoon" },
+    { date: "2026-12-18", slot: "afternoon" },
+    { date: "2026-12-21", slot: "afternoon" },
+    { date: "2026-12-21", slot: "evening" },
+    { date: "2026-12-22", slot: "evening" },
     { date: "2026-12-23", slot: "afternoon" },
-    { date: "2026-12-25", slot: "afternoon" }
+    { date: "2026-12-25", slot: "afternoon" },
+    { date: "2026-12-28", slot: "afternoon" },
+    { date: "2026-12-29", slot: "evening" },
+    { date: "2026-12-30", slot: "afternoon" }
   ],
 
   /* DISTRICTS and KIEZE in "Is your Kiez on my map?" and in the request form.
