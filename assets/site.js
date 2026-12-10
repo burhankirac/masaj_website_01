@@ -115,7 +115,9 @@
   /* ---- Departure board ---- */
   var boardRows = $("[data-board]"), nextEl = $("[data-next]"), clockEl = $("[data-clock]");
   var SLOT = { morning: { order: "09:00", until: "12:00" }, afternoon: { order: "13:00", until: "17:00" }, evening: { order: "18:00", until: "21:00" } };
-  var SLOTNAME = lang === "de" ? { morning: "Vormittags", afternoon: "Nachmittags", evening: "Abends" } : { morning: "Morning", afternoon: "Afternoon", evening: "Evening" };
+  var SLOTNAME = lang === "de" ? { morning: "Vormittag", afternoon: "Nachmittag", evening: "Abend" } : { morning: "Morning", afternoon: "Afternoon", evening: "Evening" };
+  /* the form's "preferred time" options keep their own wording (de: vormittags/nachmittags/abends) */
+  var SLOTFORM = lang === "de" ? { morning: "Vormittags", afternoon: "Nachmittags", evening: "Abends" } : SLOTNAME;
   function sortKey(t) { return t.date + " " + (t.slot ? SLOT[t.slot].order : t.time); }
   /* a time is shown until 20:00 the evening before, so there's time to reply and confirm */
   function endKey(t) { var d = new Date(t.date + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10) + " 20:00"; }
@@ -155,7 +157,7 @@
         if (dateIn) { dateIn.value = t.date; dateIn.dispatchEvent(new Event("change")); }
         if (timeSel) {
           var old = $('option[data-exact]', timeSel); if (old) old.remove();
-          if (t.slot) { timeSel.value = SLOTNAME[t.slot]; }
+          if (t.slot) { timeSel.value = SLOTFORM[t.slot]; }
           else {
             var opt = document.createElement("option"); opt.setAttribute("data-exact", ""); timeSel.insertBefore(opt, timeSel.firstChild);
             opt.value = t.time; opt.textContent = T.exactTime + t.time; timeSel.value = t.time;
