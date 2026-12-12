@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Datenschutz – Slow Space Massage Berlin</title>
   <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://slowspace-neukoelln.de/datenschutz.html">
   <link rel="icon" href="assets/favicon.svg?v=202612020850" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png?v=202612020850" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=202612020850">
@@ -75,5 +76,21 @@
       <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     </div>
   </footer>
+  <script>
+  /* German legal pages: show the menu in English when the visitor comes from the English site */
+  (function () {
+    var q = location.search, en = /[?&]from=en\b/.test(q);
+    if (!en && !/[?&]from=de\b/.test(q)) { try { en = localStorage.getItem("siteLang") === "en"; } catch (e) {} }
+    if (!en) return;
+    var h = document.querySelector(".site-header");
+    h.querySelector(".logo").setAttribute("href", "./");
+    var l = h.querySelectorAll(".nav-links a");
+    l[0].textContent = "Home & studio"; l[0].setAttribute("href", "./");
+    l[1].setAttribute("href", "events.html");
+    var b = h.querySelector(".btn"); b.textContent = "Request a session"; b.setAttribute("href", "./#request");
+    h.querySelector(".nav").setAttribute("aria-label", "Main");
+    document.querySelectorAll('.site-footer a[href="impressum.html"], .site-footer a[href="datenschutz.html"]').forEach(function (a) { a.setAttribute("href", a.getAttribute("href") + "?from=en"); });
+  })();
+  </script>
 </body>
 </html>
