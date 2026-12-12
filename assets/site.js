@@ -91,7 +91,7 @@
     var priceFor = function (x, date) { return x.laterPrice && x.priceUntil && date && date > x.priceUntil ? x.laterPrice : x.price; };
     var fillSessions = function () {
       var date = ($("#f-date") || {}).value, keep = sessSel.value;
-      sessSel.innerHTML = sessions.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(L(x.duration)) + ' · ' + esc(priceFor(x, date)) + '</option>'; }).join("");
+      sessSel.innerHTML = sessions.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(L(x.duration)) + '</option>'; }).join("");
       if (keep) sessSel.value = keep;
     };
     fillSessions();
