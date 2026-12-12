@@ -347,13 +347,18 @@
   /* ---- Arriving from the language switch: jump straight to the same section ---- */
   var jumpId = null;
   try { jumpId = sessionStorage.getItem("langJump"); sessionStorage.removeItem("langJump"); } catch (err) {}
+  /* ...or from a link on another page (e.g. "About me" on the events page): land the same way as in-page links */
+  if (!jumpId && window.location.hash.length > 1) { try { jumpId = decodeURIComponent(window.location.hash.slice(1)); } catch (err) {} }
   var jumpEl = jumpId && document.getElementById(jumpId);
+  if (jumpEl && !jumpEl.closest("main")) jumpEl = null;
   if (jumpEl) {
     var root = document.documentElement;
+    navLock = true; if (header) header.classList.remove("away");
     var jump = function () {
       root.style.scrollBehavior = "auto";
       window.scrollTo(0, landingY(jumpEl));
       root.style.scrollBehavior = "";
+      clearTimeout(jump._t); jump._t = setTimeout(function () { navLock = false; }, 800);
     };
     jump();
     history.replaceState(null, "", window.location.pathname + window.location.search + "#" + jumpId);
