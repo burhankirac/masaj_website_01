@@ -137,7 +137,8 @@
     if (!boardRows) return;
     var now = berlinNow();
     var open = times.filter(function (t) { return endKey(t) > now; });
-    if (nextEl) nextEl.textContent = open.length ? T.nextFree + dayLabel(open[0].date) + " · " + timeLabel(open[0]) : T.noTimes;
+    open = open.filter(function (t, i) { return open.findIndex(function (x) { return x.date === t.date; }) === i; });
+    if (nextEl) nextEl.textContent = open.length ? T.nextFree + dayLabel(open[0].date) : T.noTimes;
     var note = $(".board-note");
     if (note) {
       if (!note.dataset.noteEmpty) note.dataset.noteEmpty = note.textContent;
@@ -145,8 +146,7 @@
     }
     var shown = showAll ? open : open.slice(0, SHOW);
     boardRows.innerHTML = shown.map(function (t, i) {
-      return '<a class="board-row" href="#request" data-i="' + i + '"><span class="when">' + esc(dayLabel(t.date)) + '</span><span>' + esc(timeLabel(t)) +
-        '</span><span class="where">' + whereLabel(t) + '</span><span class="cta">' + T.request + '</span></a>';
+      return '<a class="board-row" href="#request" data-i="' + i + '"><span class="when">' + esc(dayLabel(t.date)) + '</span><span class="where">' + whereLabel(t) + '</span><span class="cta">' + T.request + '</span></a>';
     }).join("") + (open.length > SHOW ? '<button type="button" class="board-more">' + (showAll ? T.fewer : (open.length - SHOW === 1 ? T.moreOne : T.more.replace("{n}", open.length - SHOW))) + '</button>' : "");
     var more = $(".board-more", boardRows);
     if (more) more.addEventListener("click", function () { showAll = !showAll; renderBoard(); });
@@ -157,14 +157,6 @@
         row.classList.add("on"); $(".cta", row).textContent = T.picked;
         if (t.where) setWhere(t.where === "studio" ? "studio" : "home");
         if (dateIn) { dateIn.value = t.date; dateIn.dispatchEvent(new Event("change")); }
-        if (timeSel) {
-          var old = $('option[data-exact]', timeSel); if (old) old.remove();
-          if (t.slot) { timeSel.value = SLOTFORM[t.slot]; }
-          else {
-            var opt = document.createElement("option"); opt.setAttribute("data-exact", ""); timeSel.insertBefore(opt, timeSel.firstChild);
-            opt.value = t.time; opt.textContent = T.exactTime + t.time; timeSel.value = t.time;
-          }
-        }
       });
     });
   }
@@ -253,7 +245,7 @@
         "Where": home ? T.home : T.studio,
         "Address": home ? fd.get("address") : "–",
         "Massage table": home ? (fd.get("has_table") ? "yes" : "no") : "–",
-        "Preferred date": fd.get("date"), "Preferred time": fd.get("time"),
+        "Preferred date": fd.get("date"), "Preferred time": fd.get("time") || "–",
         "Message": fd.get("message") || "–", "Language": lang.toUpperCase()
       };
       btn.disabled = true; var label = btn.textContent; btn.textContent = T.sending;
