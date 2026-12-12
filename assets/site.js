@@ -243,7 +243,6 @@
       var fd = new FormData(form);
       if (fd.get("botcheck")) return;
       var home = fd.get("where") === "home";
-      var kz = fd.get("kiez") === "other" ? T.otherKiez : (fd.get("kiez") || "–");
       var payload = {
         access_key: SITE.formAccessKey,
         subject: T.subject + " · " + fd.get("date"),
@@ -252,7 +251,6 @@
         "Name": fd.get("name"), "Email": fd.get("email"), "Phone": fd.get("phone") || "–",
         "Session": sessSel ? sessSel.options[sessSel.selectedIndex].text : "–",
         "Where": home ? T.home : T.studio,
-        "Kiez": home ? kz : "–",
         "Address": home ? fd.get("address") : "–",
         "Massage table": home ? (fd.get("has_table") ? "yes" : "no") : "–",
         "Preferred date": fd.get("date"), "Preferred time": fd.get("time"),
