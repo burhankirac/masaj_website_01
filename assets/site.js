@@ -286,9 +286,9 @@
         access_key: SITE.formAccessKey,
         subject: "Quiet Room · " + (lang === "de" ? "Event-Anfrage" : "Event request") + " · " + fd.get("name"),
         from_name: "Slow Space website",
-        replyto: fd.get("email"),
-        "Name": fd.get("name"), "Email": fd.get("email"), "Phone": fd.get("phone") || "–",
-        "Dates": fd.get("dates"), "Guests": fd.get("guests") || "–",
+        replyto: (String(fd.get("contact") || "").match(/[^\s,;]+@[^\s,;]+/) || [undefined])[0],
+        "Name": fd.get("name"), "Contact": fd.get("contact"),
+        "Dates": fd.get("dates"), "Place": fd.get("place"),
         "Message": fd.get("message") || "–", "Language": lang.toUpperCase()
       };
       evBtn.disabled = true; var label = evBtn.textContent; evBtn.textContent = T.sending;
