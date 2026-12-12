@@ -13,7 +13,7 @@
       kiezAsk: " — not my usual area, but just ask.", kiezAskNote: "Send me a request and I'll let you know if I can come.",
       kiezOther: "Not sure where you are?", kiezOtherNote: "No problem: just send your request with your address and I'll let you know.",
       dontKnow: "I don't know my Kiez",
-      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez / not sure", exactTime: "Exactly ", more: "Show {n} more times", moreOne: "Show 1 more time", fewer: "Show fewer"
+      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez / not sure", exactTime: "Exactly ", more: "Show {n} more", moreOne: "Show 1 more", fewer: "Show fewer"
     },
     de: {
       sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreib vorerst an hallo@slowspace-neukoelln.de.",
@@ -25,7 +25,7 @@
       kiezAsk: " – nicht mein übliches Gebiet, aber frag gern.", kiezAskNote: "Schick mir eine Anfrage, dann sage ich dir, ob ich kommen kann.",
       kiezOther: "Nicht sicher, wo du bist?", kiezOtherNote: "Kein Problem: Schick einfach deine Anfrage mit Adresse, dann sage ich dir Bescheid.",
       dontKnow: "Ich kenne meinen Kiez nicht",
-      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", more: "{n} weitere Termine anzeigen", moreOne: "1 weiteren Termin anzeigen", fewer: "Weniger zeigen"
+      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", more: "{n} weitere anzeigen", moreOne: "1 weiteren anzeigen", fewer: "Weniger zeigen"
     }
   }[lang];
   var TZ = "Europe/Berlin";
@@ -192,6 +192,7 @@
         else if (isCovered(d, d.kieze[+b.getAttribute("data-k")])) showMsg(name + T.kiezYes, T.kiezYesNote);
         else showMsg(name + T.kiezAsk, T.kiezAskNote);
         if (kiezSel) kiezSel.value = other ? "other" : name;
+        try { sessionStorage.setItem("kiezPick", JSON.stringify({ d: di, k: b.getAttribute("data-k") })); } catch (err) {}
       });
     });
   }
@@ -205,9 +206,18 @@
         b.setAttribute("aria-selected", "true");
         if (kmsg) kmsg.hidden = true;
         renderKieze(+b.getAttribute("data-d"));
+        try { sessionStorage.setItem("kiezPick", JSON.stringify({ d: +b.getAttribute("data-d"), k: null })); } catch (err) {}
       });
     });
     renderKieze(0);
+    /* keep the chosen district and Kiez when switching EN/DE (same browser tab) */
+    try {
+      var pick = JSON.parse(sessionStorage.getItem("kiezPick") || "null");
+      if (pick && districts[pick.d]) {
+        var db = $('.district[data-d="' + pick.d + '"]', dWrap); if (db) db.click();
+        if (pick.k !== null) { var kb = $('.kiez[data-k="' + pick.k + '"]', picker); if (kb) kb.click(); }
+      }
+    } catch (err) {}
   }
 
   /* ---- Request form ---- */
