@@ -48,6 +48,8 @@
   /* where a section should land: its first label just below the header, with the previous section out of view */
   function landingY(sec) {
     var first = $(".eyebrow, .board, h2", sec) || sec;
+    /* a label inside a box (the request forms): land on the box's top edge so the whole box shows */
+    var box = first.closest && first.closest(".request-card"); if (box && sec.contains(box)) first = box;
     var hh = header ? header.offsetHeight : 0;
     return Math.max(0, first.getBoundingClientRect().top + window.scrollY - hh - 24);
   }
