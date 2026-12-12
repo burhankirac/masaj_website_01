@@ -20,7 +20,6 @@
           <a href="de/">Zuhause &amp; Studio</a>
           <a href="de/events.html">Events</a>
         </div>
-        <a class="btn" href="de/#request">Termin anfragen</a>
       </nav>
     </div>
   </header>
@@ -67,6 +66,7 @@
       <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     </div>
   </footer>
+  <div class="mbar"><a class="btn" href="de/#request">Termin anfragen</a><a class="btn btn-ghost msg" href="de/#contact" aria-label="Nachricht schreiben"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a></div>
   <script>
   /* German legal pages: menu in the visitor's language (English when coming from the English site)
      and the request button of the page they came from (events or home) */
@@ -76,8 +76,9 @@
       if (!en && !/[?&]from=de\b/.test(q)) en = localStorage.getItem("siteLang") === "en";
       if (!ev && !/[?&]src=home\b/.test(q)) ev = localStorage.getItem("sitePage") === "events";
     } catch (e) {}
-    var h = document.querySelector(".site-header"), l = h.querySelectorAll(".nav-links a"), b = h.querySelector(".btn");
+    var h = document.querySelector(".site-header"), l = h.querySelectorAll(".nav-links a"), b = document.querySelector(".mbar .btn"), m = document.querySelector(".mbar .msg");
     var base = en ? "./" : "de/";
+    m.setAttribute("href", base + (ev ? "events.html" : "") + "#contact"); if (en) m.setAttribute("aria-label", "Message me");
     if (en) {
       h.querySelector(".logo").setAttribute("href", "./");
       l[0].textContent = "Home & Studio"; l[0].setAttribute("href", "./");
