@@ -34,6 +34,7 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function hm(ms) { return new Date(ms).toLocaleTimeString("de-DE", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }); }
+  function clockText() { return dayLabel(berlinNow().slice(0, 10)) + " · " + hm(Date.now()); }
   function berlinNow() {
     var p = {};
     new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
@@ -133,7 +134,7 @@
   }
   function whereLabel(t) { return t.where === "studio" ? T.inStudio : t.where === "home" ? T.atHome : ""; }
   function renderBoard() {
-    if (clockEl) clockEl.textContent = hm(Date.now());
+    if (clockEl) clockEl.textContent = clockText();
     if (!boardRows) return;
     var now = berlinNow();
     var open = times.filter(function (t) { return endKey(t) > now; });
@@ -161,7 +162,7 @@
     });
   }
   renderBoard();
-  setInterval(function () { if (clockEl) clockEl.textContent = hm(Date.now()); }, 30000);
+  setInterval(function () { if (clockEl) clockEl.textContent = clockText(); }, 30000);
 
   /* ---- Districts and Kiez picker ---- */
   var COL = { pink: ["#F6D3DF", "#6E1F42"], blue: ["#D3E6F3", "#16466B"], lavender: ["#E3DBEF", "#3A2C60"], peach: ["#F9DCC0", "#6B3A0E"], sage: ["#DCE6D0", "#2F4428"], olive: ["#E8E1C6", "#4A3F16"], teal: ["#D2E4E2", "#1E4744"], coral: ["#F6D1CA", "#7A2A20"] };
