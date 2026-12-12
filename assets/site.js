@@ -34,7 +34,7 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function hm(ms) { return new Date(ms).toLocaleTimeString("de-DE", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }); }
-  function clockText() { return dayLabel(berlinNow().slice(0, 10)) + " · " + hm(Date.now()); }
+  function clockText() { return hm(Date.now()) + " · " + dayLabel(berlinNow().slice(0, 10)); }
   function berlinNow() {
     var p = {};
     new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
