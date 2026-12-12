@@ -76,7 +76,7 @@
       e.preventDefault();
       navLock = true;
       if (header) header.classList.remove("away");
-      window.scrollTo({ top: landingY(sec), behavior: "smooth" });
+      window.scrollTo({ top: sec.classList.contains("hero") ? 0 : landingY(sec), behavior: "smooth" });
       history.replaceState(null, "", window.location.pathname + window.location.search + "#" + id);
       var unlock = function () { clearTimeout(a._t); a._t = setTimeout(function () { navLock = false; }, 300); };
       clearTimeout(a._t); a._t = setTimeout(function () { navLock = false; }, 2500);
