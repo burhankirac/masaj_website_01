@@ -192,6 +192,7 @@ details p{color:var(--soft)}
 .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;font-size:14px}
 .field input,.field select,.field textarea{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:16px var(--body)}
+.field input::placeholder,.field textarea::placeholder{color:#8F8AA8;opacity:1}
 .field textarea{min-height:110px;resize:vertical}
 .hint{font-size:14px;color:var(--soft)}
 .req{color:var(--accent)}
