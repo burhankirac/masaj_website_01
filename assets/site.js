@@ -284,11 +284,10 @@
       if (fd.get("botcheck")) return;
       var payload = {
         access_key: SITE.formAccessKey,
-        subject: "Quiet Room · " + (lang === "de" ? "Event-Anfrage" : "Event request") + " · " + fd.get("event"),
+        subject: "Quiet Room · " + (lang === "de" ? "Event-Anfrage" : "Event request") + " · " + fd.get("name"),
         from_name: "Slow Space website",
         replyto: fd.get("email"),
         "Name": fd.get("name"), "Email": fd.get("email"), "Phone": fd.get("phone") || "–",
-        "Event / organisation": fd.get("event"), "Type": fd.get("type"), "Place": fd.get("place"),
         "Dates": fd.get("dates"), "Guests": fd.get("guests") || "–",
         "Message": fd.get("message") || "–", "Language": lang.toUpperCase()
       };
