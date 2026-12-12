@@ -198,7 +198,6 @@
         if (other) showMsg(T.kiezOther, T.kiezOtherNote);
         else if (isCovered(d, d.kieze[+b.getAttribute("data-k")])) showMsg(name + T.kiezYes, T.kiezYesNote);
         else showMsg(name + T.kiezAsk, T.kiezAskNote);
-        setWhere("home");
         if (kiezSel) kiezSel.value = other ? "other" : name;
       });
     });
