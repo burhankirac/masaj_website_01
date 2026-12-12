@@ -86,7 +86,7 @@ a.mode strong{text-decoration:underline;text-decoration-color:var(--accent);text
 
 /* ---------- Departure board ---------- */
 .board{font-variant-numeric:tabular-nums;background:var(--board);color:var(--board-text);border-radius:24px;padding:30px 34px;font-family:var(--mono);font-size:17px}
-.board-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#C4B3DE;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.board-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#C4B3DE;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px}
 .board-live{display:flex;align-items:center;gap:8px}
 .board-live i{width:8px;height:8px;border-radius:50%;background:#7FD6A4}
 .board-next{font-family:var(--head);font-size:30px;color:#EEEAF6;margin:6px 0 10px;letter-spacing:0;text-transform:none}
