@@ -6,6 +6,7 @@
     en: {
       sending: "Sending…", notReady: "The request form isn't connected yet. Please write to hallo@slowspace-neukoelln.de for now.",
       failed: "Sorry, something went wrong. Please try again or write to hallo@slowspace-neukoelln.de.",
+      badPhone: "Please enter your full phone number, e.g. 0151 2345 6789.",
       subject: "New session request", studio: "Studio", home: "At the client's place",
       atHome: "at your place", inStudio: "studio", request: "request →", picked: "selected ✓",
       nextFree: "Next free: ", noTimes: "Message me for a time",
@@ -18,6 +19,7 @@
     de: {
       sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreib vorerst an hallo@slowspace-neukoelln.de.",
       failed: "Leider hat etwas nicht geklappt. Bitte versuch es erneut oder schreib an hallo@slowspace-neukoelln.de.",
+      badPhone: "Bitte gib deine vollständige Telefonnummer ein, z. B. 0151 2345 6789.",
       subject: "Neue Terminanfrage", studio: "Studio", home: "Hausbesuch",
       atHome: "bei dir", inStudio: "Studio", request: "anfragen →", picked: "ausgewählt ✓",
       nextFree: "Nächster freier Termin: ", noTimes: "Schreib mir für einen Termin",
@@ -265,8 +267,17 @@
     syncWhere();
 
     var status = $("#form-status"), btn = $("button[type=submit]", form);
+    /* phone: at least 7 digits, only digits, spaces and + - / ( ) */
+    var phoneIn = $("input[name=phone]", form);
+    function checkPhone() {
+      if (!phoneIn) return;
+      var v = phoneIn.value.trim(), digits = v.replace(/\D/g, "").length;
+      phoneIn.setCustomValidity(v && (digits < 7 || digits > 15 || /[^\d\s+\-\/().]/.test(v)) ? T.badPhone : "");
+    }
+    if (phoneIn) phoneIn.addEventListener("input", checkPhone);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      checkPhone();
       if (!form.reportValidity()) return;
       if (!SITE.formAccessKey || SITE.formAccessKey.indexOf("YOUR-") === 0) { status.textContent = T.notReady; status.className = "form-status error"; return; }
       var fd = new FormData(form);
