@@ -44,12 +44,19 @@
 
 
   /* ---- Sticky header ---- */
-  var header = $(".site-header");
+  var header = $(".site-header"), navLock = false;
+  /* where a section should land: its first label just below the header, with the previous section out of view */
+  function landingY(sec) {
+    var first = $(".eyebrow, .board, h2", sec) || sec;
+    var hh = header ? header.offsetHeight : 0;
+    return Math.max(0, first.getBoundingClientRect().top + window.scrollY - hh - 24);
+  }
   if (header) {
     var lastY = window.scrollY, phone = window.matchMedia("(max-width: 700px)");
     var onScroll = function () {
       var y = window.scrollY;
       if (y > 40) header.classList.add("scrolled"); else if (y < 5) header.classList.remove("scrolled");
+      if (navLock) { lastY = y; return; }
       if (phone.matches && Math.abs(y - lastY) > 6) { header.classList.toggle("away", y > lastY && y > 200); lastY = y; }
     };
     var logo = $('.logo[href="#"]', header);
@@ -59,6 +66,24 @@
     });
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
+
+  /* ---- In-page links (menu, buttons): land on the section's title, header kept visible ---- */
+  $$('a[href^="#"]').forEach(function (a) {
+    var id = a.getAttribute("href").slice(1);
+    var sec = id && document.getElementById(id);
+    if (!sec || a.closest(".lang")) return;
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      navLock = true;
+      if (header) header.classList.remove("away");
+      window.scrollTo({ top: landingY(sec), behavior: "smooth" });
+      history.replaceState(null, "", window.location.pathname + window.location.search + "#" + id);
+      var unlock = function () { clearTimeout(a._t); a._t = setTimeout(function () { navLock = false; }, 300); };
+      clearTimeout(a._t); a._t = setTimeout(function () { navLock = false; }, 2500);
+      window.addEventListener("scroll", unlock, { passive: true });
+      setTimeout(function () { window.removeEventListener("scroll", unlock); }, 3000);
+    });
+  });
 
   /* ---- Language switch: stay in the same section ---- */
   $$(".nav-links a").forEach(function (a) { a.addEventListener("click", function () { setTimeout(function () { if (header) header.classList.remove("away"); }, 700); }); });
@@ -327,8 +352,7 @@
     var root = document.documentElement;
     var jump = function () {
       root.style.scrollBehavior = "auto";
-      var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-      window.scrollTo(0, jumpEl.getBoundingClientRect().top + window.scrollY - pad);
+      window.scrollTo(0, landingY(jumpEl));
       root.style.scrollBehavior = "";
     };
     jump();
