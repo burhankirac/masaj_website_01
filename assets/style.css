@@ -266,3 +266,4 @@ details p{color:var(--soft)}
 .legal p,.legal li{color:var(--soft);margin-bottom:10px}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+.form-note{margin:4px 0 18px}
