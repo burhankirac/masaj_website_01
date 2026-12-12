@@ -215,6 +215,7 @@ details p{color:var(--soft)}
 .contact p{color:var(--soft);margin-top:12px}
 .bell{background:var(--board);border:1px solid var(--board-line);border-radius:20px;padding:12px 18px}
 .bell a{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin:8px 0;padding:0 20px;border-radius:10px;background:#E3DBEF;color:#2A2540;text-decoration:none;font-weight:500}
+.bell a .short{display:none}
 .bell a::after{content:"";width:14px;height:14px;border-radius:50%;background:#6A5596;flex:none}
 .wa-note{margin-top:14px}
 
@@ -249,6 +250,9 @@ details p{color:var(--soft)}
   .portrait-card{left:12px;bottom:16px}
   /* departure board: one line per time */
   .board{padding:24px 18px}
+  .bell a{min-height:46px;margin:6px 0}
+  .bell a .full{display:none}
+  .bell a .short{display:inline}
   .board-top .board-live{order:-1;width:100%;justify-content:flex-start}
   .board-next{font-size:24px}
   .board-row{display:grid;grid-template-columns:1fr auto;gap:14px;flex-wrap:nowrap}
