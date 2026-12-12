@@ -68,19 +68,26 @@
     </div>
   </footer>
   <script>
-  /* German legal pages: show the menu in English when the visitor comes from the English site */
+  /* German legal pages: menu in the visitor's language (English when coming from the English site)
+     and the request button of the page they came from (events or home) */
   (function () {
-    var q = location.search, en = /[?&]from=en\b/.test(q);
-    if (!en && !/[?&]from=de\b/.test(q)) { try { en = localStorage.getItem("siteLang") === "en"; } catch (e) {} }
-    if (!en) return;
-    var h = document.querySelector(".site-header");
-    h.querySelector(".logo").setAttribute("href", "./");
-    var l = h.querySelectorAll(".nav-links a");
-    l[0].textContent = "Home & Studio"; l[0].setAttribute("href", "./");
-    l[1].setAttribute("href", "events.html");
-    var b = h.querySelector(".btn"); b.textContent = "Request a session"; b.setAttribute("href", "./#request");
-    h.querySelector(".nav").setAttribute("aria-label", "Main");
-    document.querySelectorAll('.site-footer a[href="impressum.html"], .site-footer a[href="datenschutz.html"]').forEach(function (a) { a.setAttribute("href", a.getAttribute("href") + "?from=en"); });
+    var q = location.search, en = /[?&]from=en\b/.test(q), ev = /[?&]src=events\b/.test(q);
+    try {
+      if (!en && !/[?&]from=de\b/.test(q)) en = localStorage.getItem("siteLang") === "en";
+      if (!ev && !/[?&]src=home\b/.test(q)) ev = localStorage.getItem("sitePage") === "events";
+    } catch (e) {}
+    var h = document.querySelector(".site-header"), l = h.querySelectorAll(".nav-links a"), b = h.querySelector(".btn");
+    var base = en ? "./" : "de/";
+    if (en) {
+      h.querySelector(".logo").setAttribute("href", "./");
+      l[0].textContent = "Home & Studio"; l[0].setAttribute("href", "./");
+      l[1].setAttribute("href", "events.html");
+      h.querySelector(".nav").setAttribute("aria-label", "Main");
+    }
+    if (ev) { b.textContent = en ? "Request for your event" : "Anfrage für dein Event"; b.setAttribute("href", base + "events.html#event-request"); }
+    else if (en) { b.textContent = "Request a session"; b.setAttribute("href", "./#request"); }
+    var tag = (en ? "from=en" : "") + (ev ? (en ? "&" : "") + "src=events" : "");
+    if (tag) document.querySelectorAll('.site-footer a[href="impressum.html"], .site-footer a[href="datenschutz.html"]').forEach(function (a) { a.setAttribute("href", a.getAttribute("href") + "?" + tag); });
   })();
   </script>
 </body>

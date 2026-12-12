@@ -2,7 +2,7 @@
   "use strict";
   var SITE = window.SITE || {};
   var lang = (document.documentElement.lang || "en").slice(0, 2) === "de" ? "de" : "en";
-  if (document.querySelector(".lang")) { try { localStorage.setItem("siteLang", lang); } catch (err) {} }
+  if (document.querySelector(".lang")) { try { localStorage.setItem("siteLang", lang); localStorage.setItem("sitePage", document.getElementById("event-request") ? "events" : "home"); } catch (err) {} }
   var T = {
     en: {
       sending: "Sending…", notReady: "The request form isn't connected yet. Please write to hallo@slowspace-neukoelln.de for now.",
