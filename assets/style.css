@@ -94,7 +94,9 @@ a.mode strong{text-decoration:underline;text-decoration-color:var(--accent);text
 .board-row:hover,.board-row.on{background:var(--board-line);opacity:1}
 .board-row .when{min-width:150px}
 .board-row .where{color:#C4B3DE}
-.board-row .cta{font-family:var(--body);font-size:14px;color:var(--board-note)}
+.board-row .cta{font-family:var(--body);font-size:0;color:var(--board-note)}
+.board-row .cta::after{content:"→";font-size:20px;color:var(--board-note)}
+.board-row.on .cta::after{content:"✓"}
 .board-more{display:block;margin:6px 0 10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--board-line);background:transparent;color:#C4B3DE;font:500 14px var(--body);cursor:pointer}
 .board-note{margin:0;flex:1 1 320px;font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:var(--board-note)}
 .board-top .board-live{white-space:nowrap}
@@ -254,8 +256,6 @@ details p{color:var(--soft)}
   .board-row .where:empty{display:none}
   .board-row .where{grid-column:1;grid-row:2;margin-top:-10px;font-size:14px}
   .board-row .cta{font-size:0;grid-column:2;grid-row:1}
-  .board-row .cta::after{content:"→";font-size:18px;color:var(--board-note)}
-  .board-row.on .cta::after{content:"✓"}
 }
 
 /* ---------- Legal pages ---------- */
