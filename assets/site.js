@@ -288,7 +288,7 @@
         from_name: "Slow Space website",
         replyto: (String(fd.get("contact") || "").match(/[^\s,;]+@[^\s,;]+/) || [undefined])[0],
         "Name": fd.get("name"), "Contact": fd.get("contact"),
-        "Dates": fd.get("dates"), "Place": fd.get("place"),
+        "Dates": fd.get("dates") || "–", "Place": fd.get("place") || "–",
         "Message": fd.get("message") || "–", "Language": lang.toUpperCase()
       };
       evBtn.disabled = true; var label = evBtn.textContent; evBtn.textContent = T.sending;
