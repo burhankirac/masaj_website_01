@@ -247,7 +247,7 @@ details p{color:var(--soft)}
   .portrait-card{left:12px;bottom:16px}
   /* departure board: one line per time */
   .board{padding:24px 18px}
-  .board-top .board-live{order:-1;width:100%;justify-content:flex-end}
+  .board-top .board-live{order:-1;width:100%;justify-content:flex-start}
   .board-next{font-size:24px}
   .board-row{display:grid;grid-template-columns:1fr auto;gap:14px;flex-wrap:nowrap}
   .board-row .when{min-width:0}
