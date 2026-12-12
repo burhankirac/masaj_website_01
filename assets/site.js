@@ -285,7 +285,7 @@
       var home = fd.get("where") === "home";
       var payload = {
         access_key: SITE.formAccessKey,
-        subject: T.subject + (fd.get("date") ? " · " + fd.get("date") : ""),
+        subject: T.subject + " · " + String(fd.get("name") || "").trim() + (fd.get("date") ? " · " + fd.get("date") : ""),
         from_name: "Slow Space website",
         "Name": fd.get("name"), "Phone": fd.get("phone") || "–",
         "Session": sessSel ? sessSel.options[sessSel.selectedIndex].text : "–",
