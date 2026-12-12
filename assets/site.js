@@ -13,7 +13,7 @@
       kiezAsk: " — not my usual area, but just ask.", kiezAskNote: "Send me a request and I'll let you know if I can come.",
       kiezOther: "Not sure where you are?", kiezOtherNote: "No problem: just send your request with your address and I'll let you know.",
       dontKnow: "I don't know my Kiez",
-      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez / not sure", exactTime: "Exactly ", more: "Show {n} more", moreOne: "Show 1 more", fewer: "Show fewer"
+      chooseKiez: "Choose your Kiez", otherKiez: "Other Kiez / not sure", exactTime: "Exactly ", otherLength: "Other length (tell me in your message)", more: "Show {n} more", moreOne: "Show 1 more", fewer: "Show fewer"
     },
     de: {
       sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreib vorerst an hallo@slowspace-neukoelln.de.",
@@ -25,7 +25,7 @@
       kiezAsk: " – nicht mein übliches Gebiet, aber frag gern.", kiezAskNote: "Schick mir eine Anfrage, dann sage ich dir, ob ich kommen kann.",
       kiezOther: "Nicht sicher, wo du bist?", kiezOtherNote: "Kein Problem: Schick einfach deine Anfrage mit Adresse, dann sage ich dir Bescheid.",
       dontKnow: "Ich kenne meinen Kiez nicht",
-      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", more: "{n} weitere anzeigen", moreOne: "1 weiteren anzeigen", fewer: "Weniger zeigen"
+      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", otherLength: "Andere Dauer (schreib sie mir in die Nachricht)", more: "{n} weitere anzeigen", moreOne: "1 weiteren anzeigen", fewer: "Weniger zeigen"
     }
   }[lang];
   var TZ = "Europe/Berlin";
@@ -91,7 +91,7 @@
     var priceFor = function (x, date) { return x.laterPrice && x.priceUntil && date && date > x.priceUntil ? x.laterPrice : x.price; };
     var fillSessions = function () {
       var date = ($("#f-date") || {}).value, keep = sessSel.value;
-      sessSel.innerHTML = sessions.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(L(x.duration)) + '</option>'; }).join("");
+      sessSel.innerHTML = sessions.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(L(x.duration)) + '</option>'; }).join("") + '<option value="other">' + esc(T.otherLength) + '</option>';
       if (keep) sessSel.value = keep;
     };
     fillSessions();
@@ -157,7 +157,7 @@
         $$(".board-row", boardRows).forEach(function (r) { r.classList.remove("on"); $(".cta", r).textContent = T.request; });
         row.classList.add("on"); $(".cta", row).textContent = T.picked;
         if (t.where) setWhere(t.where === "studio" ? "studio" : "home");
-        if (dateIn) { dateIn.value = t.date; dateIn.dispatchEvent(new Event("change")); }
+        if (dateIn) { dateIn.value = dayLabel(t.date); dateIn.dispatchEvent(new Event("change")); }
       });
     });
   }
@@ -225,7 +225,6 @@
     var params = new URLSearchParams(window.location.search);
     var wParam = params.get("where");
     if (wParam === "home" || wParam === "studio") setWhere(wParam);
-    if (dateIn) { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); dateIn.min = d.toISOString().slice(0, 10); }
     function syncWhere() {
       var w = $("input[name=where]:checked", form) || $("input[name=where]", form);
       var home = w.value === "home";
@@ -248,14 +247,14 @@
       var home = fd.get("where") === "home";
       var payload = {
         access_key: SITE.formAccessKey,
-        subject: T.subject + " · " + fd.get("date"),
+        subject: T.subject + (fd.get("date") ? " · " + fd.get("date") : ""),
         from_name: "Slow Space website",
         "Name": fd.get("name"), "Phone": fd.get("phone") || "–",
         "Session": sessSel ? sessSel.options[sessSel.selectedIndex].text : "–",
         "Where": home ? T.home : T.studio,
         "Address": home ? fd.get("address") : "–",
         "Massage table": home ? (fd.get("has_table") ? "yes" : "no") : "–",
-        "Preferred date": fd.get("date"), "Preferred time": fd.get("time") || "–",
+        "Preferred date": fd.get("date") || "–", "Preferred time": fd.get("time") || "–",
         "Message": fd.get("message") || "–", "Language": lang.toUpperCase()
       };
       btn.disabled = true; var label = btn.textContent; btn.textContent = T.sending;
