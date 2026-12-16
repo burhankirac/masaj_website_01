@@ -50,10 +50,8 @@ window.SITE = {
     { date: "2026-12-16", slot: "afternoon" },
     { date: "2026-12-17", slot: "afternoon" },
     { date: "2026-12-18", slot: "afternoon" },
-    { date: "2026-12-21", slot: "afternoon" },
     { date: "2026-12-22", slot: "evening" },
     { date: "2026-12-23", slot: "afternoon" },
-    { date: "2026-12-25", slot: "afternoon" },
     { date: "2026-12-28", slot: "afternoon" },
     { date: "2026-12-29", slot: "evening" },
     { date: "2026-12-30", slot: "afternoon" }
