@@ -47,12 +47,6 @@ window.SITE = {
      (so there is time to reply and confirm). Leave the list empty [] to show
      "message me for a time" instead. */
   times: [
-    { date: "2026-12-16", slot: "afternoon" },
-    { date: "2026-12-17", slot: "afternoon" },
-    { date: "2026-12-23", slot: "afternoon" },
-    { date: "2026-12-24", slot: "afternoon" },
-    { date: "2026-12-27", slot: "afternoon" },
-    { date: "2026-12-28", slot: "afternoon" },
     { date: "2026-12-29", slot: "evening" },
     { date: "2026-12-30", slot: "afternoon" }
   ],
