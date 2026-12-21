@@ -151,11 +151,11 @@
   var SLOTNAME = lang === "de" ? { morning: "Vormittag", afternoon: "Nachmittag", evening: "Abend" } : { morning: "Morning", afternoon: "Afternoon", evening: "Evening" };
   /* the form's "preferred time" options keep their own wording (de: vormittags/nachmittags/abends) */
   var SLOTFORM = lang === "de" ? { morning: "Vormittags", afternoon: "Nachmittags", evening: "Abends" } : SLOTNAME;
-  function sortKey(t) { return t.date + " " + (t.slot ? SLOT[t.slot].order : t.time); }
+  function sortKey(t) { return t.date + " " + (t.slot && SLOT[t.slot] ? SLOT[t.slot].order : (t.time || "")); }
   /* a time is shown until 20:00 the evening before, so there's time to reply and confirm */
   function endKey(t) { var d = new Date(t.date + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10) + " 20:00"; }
   function timeLabel(t) { return t.slot ? SLOTNAME[t.slot] : t.time; }
-  var times = (SITE.times || []).filter(function (t) { return t.date && (t.time || SLOT[t.slot]); })
+  var times = (SITE.times || []).filter(function (t) { return t.date; })
     .sort(function (a, b) { return sortKey(a).localeCompare(sortKey(b)); });
   var SHOW = 8, showAll = false;
   function dayLabel(date) {

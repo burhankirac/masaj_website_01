@@ -38,17 +38,26 @@ window.SITE = {
     { en: "Hawaiian Lomi Lomi", de: "Hawaiianische Lomi-Lomi-Massage" }
   ],
 
-  /* FREE TIMES on the departure board. One line per time, either a part of the day:
-       { date: "2026-12-07", slot: "morning" }      (slot: "morning", "afternoon" or "evening")
-     or an exact time:
-       { date: "2026-12-07", time: "18:30" }
+  /* FREE DAYS on the departure board. One line per day:
+       { date: "2027-01-07" }
+     Hours are flexible, so no time of day is needed.
      Optional: where: "home" or "studio" (leave it out to show no place).
-     Times disappear by themselves at 20:00 the evening before
+     Days disappear by themselves at 20:00 the evening before
      (so there is time to reply and confirm). Leave the list empty [] to show
      "message me for a time" instead. */
   times: [
-    { date: "2026-12-29", slot: "evening" },
-    { date: "2026-12-30", slot: "afternoon" }
+    { date: "2026-12-29" },
+    { date: "2026-12-30" },
+    { date: "2026-12-31" },
+    { date: "2027-01-02" },
+    { date: "2027-01-03" },
+    { date: "2027-01-04" },
+    { date: "2027-01-05" },
+    { date: "2027-01-07" },
+    { date: "2027-01-11" },
+    { date: "2027-01-12" },
+    { date: "2027-01-18" },
+    { date: "2027-01-19" }
   ],
 
   /* DISTRICTS and KIEZE in "Is your Kiez on my map?" and in the request form.
