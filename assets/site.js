@@ -192,6 +192,11 @@
     });
   }
   renderBoard();
+  /* sample text in "Preferred date": the first free day on the list (a week from now if the list is empty) */
+  if (dateIn) {
+    var nowKey = berlinNow(), firstFree = times.filter(function (t) { return endKey(t) > nowKey; })[0];
+    dateIn.placeholder = (lang === "de" ? "z. B. " : "E.g. ") + dayLabel(firstFree ? firstFree.date : new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10));
+  }
   setInterval(function () { if (clockEl) clockEl.textContent = clockText(); }, 30000);
 
   /* ---- Districts and Kiez picker ---- */
