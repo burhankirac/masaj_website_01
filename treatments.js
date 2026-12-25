@@ -17,13 +17,16 @@ window.SITE = {
   },
 
   /* SESSIONS: the lengths and prices shown on the page and in the request form.
+     short is the text in the request form's drop-down.
      priceNote is optional (leave it out for no note).
      laterPrice + priceUntil (optional): for sessions after priceUntil the
      request form shows laterPrice. The appointment date decides the price. */
   sessions: [
     { id: "60", duration: { en: "60-minute session · 50-minute massage", de: "60-Minuten-Termin · 50-Minuten-Massage" },
+      short: { en: "60 min session", de: "60-Minuten-Termin" },
       price: "50 €" },
     { id: "90", duration: { en: "90-minute session · 80-minute massage", de: "90-Minuten-Termin · 80-Minuten-Massage" },
+      short: { en: "90 min session", de: "90-Minuten-Termin" },
       price: "80 €" }
   ],
 
