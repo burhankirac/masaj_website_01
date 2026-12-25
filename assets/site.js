@@ -28,7 +28,7 @@
       kiezAsk: " – nicht mein übliches Gebiet, aber frag gern.", kiezAskNote: "Schick mir eine Anfrage, dann sage ich dir, ob ich kommen kann.",
       kiezOther: "Nicht sicher, wo du bist?", kiezOtherNote: "Kein Problem: Schick einfach deine Anfrage mit Adresse, dann sage ich dir Bescheid.",
       dontKnow: "Ich kenne meinen Kiez nicht",
-      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", otherLength: "Andere Dauer (bitte in die Nachricht schreiben)", more: "{n} weitere anzeigen", moreOne: "1 weiteren anzeigen", fewer: "Weniger zeigen"
+      chooseKiez: "Deinen Kiez auswählen", otherKiez: "Anderer Kiez / nicht sicher", exactTime: "Genau ", otherLength: "Andere Dauer (schreib sie mir in die Nachricht)", more: "{n} weitere anzeigen", moreOne: "1 weiteren anzeigen", fewer: "Weniger zeigen"
     }
   }[lang];
   var TZ = "Europe/Berlin";
