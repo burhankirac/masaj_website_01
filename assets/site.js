@@ -21,7 +21,7 @@
       sending: "Wird gesendet …", notReady: "Das Anfrageformular ist noch nicht verbunden. Bitte schreib vorerst an hallo@slowspace-neukoelln.de.",
       failed: "Leider hat etwas nicht geklappt. Bitte versuch es erneut oder schreib an hallo@slowspace-neukoelln.de.",
       badPhone: "Bitte gib deine vollständige Telefonnummer ein, z. B. 0151 2345 6789.",
-      subject: "Neue Terminanfrage", studio: "Studio", home: "Hausbesuch",
+      subject: "Neue Session-Anfrage", studio: "Studio", home: "Hausbesuch",
       atHome: "bei dir", inStudio: "Studio", request: "anfragen →", picked: "ausgewählt ✓",
       nextFree: "Nächster freier Termin: ", noTimes: "Schreib mir für einen Termin",
       kiezYes: " – ja, hier komme ich hin.", kiezYesNote: "Gleicher Preis, keine Anfahrtskosten. Derzeit brauche ich eine Massageliege bei dir.",
