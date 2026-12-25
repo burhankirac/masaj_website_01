@@ -23,10 +23,10 @@ window.SITE = {
      request form shows laterPrice. The appointment date decides the price. */
   sessions: [
     { id: "60", duration: { en: "60-minute session · 50-minute massage", de: "60-Minuten-Termin · 50-Minuten-Massage" },
-      short: { en: "60 min session", de: "60-Minuten-Termin" },
+      short: { en: "60 min session", de: "60 Min Session" },
       price: "50 €" },
     { id: "90", duration: { en: "90-minute session · 80-minute massage", de: "90-Minuten-Termin · 80-Minuten-Massage" },
-      short: { en: "90 min session", de: "90-Minuten-Termin" },
+      short: { en: "90 min session", de: "90 Min Session" },
       price: "80 €" }
   ],
 
